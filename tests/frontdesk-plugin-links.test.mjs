@@ -42,5 +42,7 @@ test('plugin terms and privacy describe both Titan Zero services the readme list
     assert.match(t, /pairing code/, `${p} says pairing needs a code`);
     assert.match(t, /No customer or booking data is sent/, `${p} says pairing sends no customer data`);
     assert.match(t, /2,000 characters/, `${p} gives the text limit`);
+    assert.match(t, /Supercharged/, `${p} names Supercharged as the AI service`);
+    assert.match(t, /OpenAI/, `${p} names the AI model provider the code uses`);
   }
 });
