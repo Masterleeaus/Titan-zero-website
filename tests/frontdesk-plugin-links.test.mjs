@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -44,5 +44,14 @@ test('plugin terms and privacy describe both Titan Zero services the readme list
     assert.match(t, /2,000 characters/, `${p} gives the text limit`);
     assert.match(t, /Supercharged/, `${p} names Supercharged as the AI service`);
     assert.match(t, /OpenAI/, `${p} names the AI model provider the code uses`);
+  }
+});
+
+test('no page says Twilio is the only SMS provider', () => {
+  const pages = readdirSync(join(ROOT, 'pages')).filter((f) => f.endsWith('.html'));
+  for (const f of pages) {
+    const t = text(read(`pages/${f}`));
+    assert.doesNotMatch(t, /only SMS provider/i, `pages/${f} says Twilio is the only SMS provider`);
+    assert.doesNotMatch(t, /Other (SMS )?providers are planned/i, `pages/${f} says other providers are only planned`);
   }
 });
