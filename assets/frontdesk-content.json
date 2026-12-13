@@ -47,7 +47,7 @@
     },
     {
       "question": "Can I export my data?",
-      "answer": "This version has no export tool described on this page. Because the data is in your own WordPress database, your usual WordPress backup and database tools can read it. Ask support@titanzero.io before you rely on a specific export."
+      "answer": "Yes. The plugin registers with the WordPress Export Personal Data tool, which covers booking records and staff contacts. Because everything is in your own WordPress database, your usual backup tools also keep a full copy."
     },
     {
       "question": "What happens to hosted AI if I stop paying for it?",
@@ -55,7 +55,7 @@
     },
     {
       "question": "How do I stop using Front Desk?",
-      "answer": "This page does not describe how stored data is handled when the plugin is removed. Ask support@titanzero.io before you remove the plugin from a live site, so you can keep what you need."
+      "answer": "Deactivate and delete it from the WordPress Plugins screen. Uninstalling keeps your bookings and settings. To delete the plugin's tables and settings as well, add define( 'TZ_DELETE_DATA_ON_UNINSTALL', true ) to wp-config.php before you delete the plugin."
     },
     {
       "question": "What does each AI service cost?",
