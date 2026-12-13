@@ -8,7 +8,7 @@ Agent-facing specification for the nine plugins on /plugins/. Generated from the
 - AI upgrades are hosted subscriptions activated inside the plugin: the AI Assistant and the AI Agent Team. They are never separate plugins.
 - Deterministic code owns money, dates, permissions, consent and status. AI drafts, suggests and summarises. A person approves any change that affects a customer, a payment or pay.
 - Consent and suppression for marketing and SMS are enforced in code. AI cannot override them.
-- SMS and voice use the owner's own Twilio account. Twilio is the only SMS provider until others are built.
+- SMS goes through an SMS gateway the owner chooses; any gateway works, and Twilio is built in as one option. Voice uses the owner's own phone provider.
 - Roles: Worker (field staff) and Manager (admin-type). Use WordPress capabilities; check every write.
 - Store personal data in the WordPress database. Send data to a hosted AI service only after the owner connects and allows it.
 - Australian dollars, GST inclusive, for all displayed prices. Rounding is set once in Quotes & Pricing and reused everywhere.
@@ -52,7 +52,7 @@ App starting price, BYO AI and API keys, incl. GST: A$49 per app per month for S
 - [ ] Admin calendar, appointment list, status changes and CSV export
 - [ ] Email notifications, customer reminders and follow-ups
 - [ ] Rules-based enquiry handling
-- [ ] Text-back to missed calls through your own Twilio account
+- [ ] Text-back to missed calls through an SMS gateway you choose
 
 **AI upgrades:**
 
