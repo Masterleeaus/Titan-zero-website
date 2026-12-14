@@ -1,5 +1,3 @@
-// Front Desk hub (issues #9, #11): one free plugin with two optional hosted AI services.
-// No separate Pro product, the customer journey is shown, and connected apps are not claimed as live.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -7,42 +5,32 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const hub = readFileSync(join(ROOT, 'pages/frontdesk.html'), 'utf8');
-const catalogue = JSON.parse(readFileSync(join(ROOT, 'assets/upgrade-catalogue.json'), 'utf8'));
+const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+const hub = read('pages/frontdesk.html');
+const catalogue = JSON.parse(read('assets/upgrade-catalogue.json'));
 
-test('hub has one h1 and the hero offers both free and upgrade actions', () => {
+test('Front Desk is one free WordPress plugin with independent local booking', () => {
   assert.equal((hub.match(/<h1\b/gi) || []).length, 1);
-  assert.match(hub, /href="\/support\/">Ask for the free plugin</);
-  assert.match(hub, /href="#upgrades">Explore upgrades</);
+  assert.match(hub, /Free local booking capability works independently/i);
+  assert.match(hub, /No licence key is required/i);
+  assert.match(hub, /href="https:\/\/titanzero\.pro"/);
 });
 
-test('hub never offers a separate Pro plugin, Pro ZIP or Pro subscription', () => {
-  assert.doesNotMatch(hub, /\bPro\b/);
-  assert.doesNotMatch(hub, /frontdeskpro/);
-  assert.doesNotMatch(hub, /Pro (plugin|download|subscription|plan)/i);
+test('connected Front Desk mode belongs to the Supercharged company workspace', () => {
+  assert.match(hub, /signed, tenant-bound integration/i);
+  assert.match(hub, /permissions, consent and entitlements/i);
+  assert.doesNotMatch(hub, /superchargedat\.work/i);
 });
 
-test('hub shows the enquiry, booking and job delivery journey with honest status', () => {
-  const journey = /<section[^>]+id="journey"[\s\S]*?<\/section>/.exec(hub);
-  assert.ok(journey, 'journey section exists');
-  for (const stage of ['Enquiry:', 'Booking:', 'Job delivery:']) {
-    assert.ok(journey[0].includes(stage), `journey has stage ${stage}`);
-  }
-  assert.match(journey[0], /not live yet/);
-  assert.match(journey[0], /planned future integrations/);
+test('catalogue contains no separate AI or business-app upgrades', () => {
+  assert.deepEqual(catalogue.upgrades, []);
+  assert.equal(catalogue.plugin.name, 'Front Desk');
+  assert.equal(catalogue.plugin.price, 'Free');
+  assert.match(catalogue.source, /Supercharged is the only Titan Zero business application/);
 });
 
-test('hub links every catalogue upgrade route and shows approved hosted prices', () => {
-  for (const u of catalogue.upgrades) {
-    assert.ok(hub.includes(`href="${u.route}"`), `hub links ${u.route}`);
-  }
-  assert.ok(hub.includes('A$29 per month'));
-  assert.ok(hub.includes('A$99 per month'));
-});
-
-test('hub does not claim the connected apps are live or priced', () => {
-  for (const u of catalogue.upgrades.filter((x) => x.type === 'connected-app')) {
-    assert.equal(u.priceMonthly, null, `${u.id} has no approved price`);
-  }
-  assert.doesNotMatch(hub, /Connections? (are|is) live now/i);
+test('hub does not advertise separate AI prices, app upgrades or a Pro plugin', () => {
+  assert.doesNotMatch(hub, /A\$\d+ per month/i);
+  assert.doesNotMatch(hub, /Explore upgrades|Front Desk Pro|AI Agent Team upgrade/i);
+  assert.doesNotMatch(hub, /SortedAt\.Work|ScheduledAt\.Work|SkilledAt\.Work|SyncedAt\.Work|SoloAt\.Work/);
 });
