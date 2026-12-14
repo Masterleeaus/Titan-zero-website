@@ -7,24 +7,21 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const html = readFileSync(join(ROOT, 'pages/pricing.html'), 'utf8');
 
-test('three-option summary sits above the calculator form (issue 71)', () => {
-  const sectionAt = html.indexOf('<section class="section quote-section subtle-section" id="calculator"');
-  const summaryAt = html.indexOf('class="fd-summary"');
-  const formAt = html.indexOf('<form class="bos-configurator"');
-  assert.ok(sectionAt > 0 && summaryAt > sectionAt, 'summary sits inside the calculator section');
-  assert.ok(summaryAt < formAt, 'summary comes before the calculator form');
+test('pricing describes one Supercharged platform and one subscription boundary', () => {
+  assert.match(html, /One platform\. One subscription structure\./);
+  assert.match(html, /Supercharged is the only Titan Zero business application/);
+  assert.match(html, /href="https:\/\/titanzero\.pro"/);
+  assert.doesNotMatch(html, /Titan Zero Core|paid app plans|SortedAt\.Work|ScheduledAt\.Work|SkilledAt\.Work/);
 });
 
-test('summary has Free, Assistant and Agent Team, each with a buyer', () => {
-  const block = html.slice(html.indexOf('class="fd-summary"'), html.indexOf('class="quote-heading"'));
-  for (const name of ['<h3>Free plugin</h3>', '<h3>AI Assistant</h3>', '<h3>AI Agent Team</h3>']) {
-    assert.ok(block.includes(name), `missing ${name}`);
-  }
-  assert.equal((block.match(/<strong>Suits:<\/strong>/g) || []).length, 3);
+test('Front Desk is described as an optional WordPress plugin with independent Free booking', () => {
+  const section = html.slice(html.indexOf('id="front-desk-offers"'));
+  assert.match(section, /Front Desk WordPress plugin/);
+  assert.match(section, /Free local booking works independently/);
+  assert.match(section, /Supercharged account/);
 });
 
-test('exactly one option is marked recommended', () => {
-  const block = html.slice(html.indexOf('class="fd-summary"'), html.indexOf('class="quote-heading"'));
-  assert.equal((block.match(/fd-summary-card-recommended/g) || []).length, 1);
-  assert.equal((block.match(/Recommended/g) || []).length, 1);
+test('no separate AI or app prices are published before approval', () => {
+  assert.doesNotMatch(html, /A\$\d+ per month|AI Assistant.*A\$|AI Agent Team.*A\$/i);
+  assert.match(html, /published here only after approval/);
 });
