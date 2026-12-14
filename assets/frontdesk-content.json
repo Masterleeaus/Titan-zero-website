@@ -5,27 +5,27 @@
     {
       "id": "cleaning",
       "label": "Cleaning",
-      "text": "The booking form, calendars and customer records work on the free plugin. When the Assistant is available, it can answer questions about your services and draft quotes for you to review."
+      "text": "The booking form, calendars and customer records work on the free plugin. When the Supercharged AI Assistant is released and enabled, it may answer questions about your services and draft quotes for you to review."
     },
     {
       "id": "trades",
       "label": "Trades",
-      "text": "Set working hours and staff capacity for callouts on the free plugin. When the Agent Team is available, it can collect job details for quote intake, and you approve every quote before it goes out."
+      "text": "Set working hours and staff capacity for callouts on the free plugin. When Supercharged Agent Teams are released and enabled, they may collect job details for quote intake, and you approve every quote before it goes out."
     },
     {
       "id": "handyman",
       "label": "Handyman and property maintenance",
-      "text": "Bookings, reminders and customer notes work on the free plugin. When the Assistant is available, it can guide a customer to a booking time within your rules."
+      "text": "Bookings, reminders and customer notes work on the free plugin. When the Supercharged AI Assistant is released and enabled, it may guide a customer to a booking time within your rules."
     },
     {
       "id": "gardening",
       "label": "Gardening and landscaping",
-      "text": "A service catalogue and calendar rules for each staff member or crew work on the free plugin. When the Assistant is available, it can answer enquiries using the service information you enter."
+      "text": "A service catalogue and calendar rules for each staff member or crew work on the free plugin. When the Supercharged AI Assistant is released and enabled, it may answer enquiries using the service information you enter."
     },
     {
       "id": "beauty",
       "label": "Beauty and personal services",
-      "text": "Appointments, reminders and a client portal where customers view, change or cancel bookings work on the free plugin. When the Agent Team is available, it can send follow-ups only to clients who have agreed to them."
+      "text": "Appointments, reminders and a client portal where customers view, change or cancel bookings work on the free plugin. When Supercharged Agent Teams are released and enabled, they may send follow-ups only to clients who have agreed to them."
     },
     {
       "id": "mobile",
@@ -34,16 +34,16 @@
     }
   ],
   "approvals": [
-    "Local booking features keep working whether or not a hosted AI service is connected.",
-    "Hosted AI runs only after you connect it and allow it in the plugin.",
-    "Planned: quotes drafted by the Agent Team go out only after you approve them.",
-    "Planned: the Assistant and Agent Team propose booking times within your rules. You approve a booking before it is confirmed.",
+    "Front Desk Free local booking keeps working whether or not the site is connected to Supercharged.",
+    "Optional connected features remain off until an administrator connects Front Desk to Supercharged and grants the relevant consent. The connected integration is not yet live.",
+    "Planned: future Supercharged Agent Teams workflows will require explicit approval before sending quotes.",
+    "Planned: future Supercharged Assistant and Agent Teams workflows may propose booking times within configured rules; a human approval is required before confirmation.",
     "Planned: follow-up messages go only to customers who have agreed to receive them."
   ],
   "faqs": [
     {
       "question": "Who owns the booking and customer data?",
-      "answer": "You do. Booking, customer and reporting data is stored in your WordPress database. Titan Zero does not receive that data unless you connect a hosted AI service and allow it."
+      "answer": "You do. Booking, customer and reporting data is stored in your WordPress database. Titan Zero does not receive that data unless you connect Front Desk to Supercharged and explicitly enable a connected feature."
     },
     {
       "question": "Can I export my data?",
@@ -51,7 +51,7 @@
     },
     {
       "question": "What happens to hosted AI if I stop paying for it?",
-      "answer": "Stopping a hosted AI subscription returns the site to the free AI allowance. Bookings, calendars and customer records do not depend on the Assistant or the Agent Team."
+      "answer": "Front Desk Free local booking keeps working. If your Supercharged account or entitlement ends, connected features stop according to the current plan; local WordPress booking data remains in your database."
     },
     {
       "question": "How do I stop using Front Desk?",
