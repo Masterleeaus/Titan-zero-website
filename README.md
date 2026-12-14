@@ -1,3 +1,9 @@
+## Definitive Titan Zero product direction — 14 December 2026
+
+> PRODUCT ROLE — PUBLIC WEBSITE ONLY. This repository owns Titan Zero's public marketing and acquisition website at https://titanzero.io. Titan Zero has one customer-facing business application: Supercharged, entered through https://titanzero.pro. The site must market one integrated platform, not separate ScheduledAt.Work, SortedAt.Work, SkilledAt.Work or SuperchargedAt.Work apps. Present bookings, scheduling, jobs, quotes, invoicing, workforce, communications and AI as capabilities/modules of Supercharged. Keep Front Desk positioned as the WordPress plugin/distribution channel with standalone Free booking. Preserve website-specific SEO, accessibility, privacy, calculator, content, publishing and deployment issues here; do not close genuine website work. Remove old multi-app product catalogue and Central/Logto login claims. Master roadmap: https://github.com/Masterleeaus/Supercharged/issues/615. This direction supersedes older four-app product catalogue statements below.
+
+---
+
 # Titan Zero — public website, product catalogue and business tools
 
 **Repository:** `Masterleeaus/Titan-zero-website` · **Public domain:** [titanzero.io](https://titanzero.io) · **Documentation review:** 18 November 2026
