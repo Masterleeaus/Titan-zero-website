@@ -34,7 +34,8 @@ for (const [name, command] of steps) {
   const result = spawnSync(cmd, args, { cwd: ROOT, env: process.env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   const seconds = ((Date.now() - started) / 1000).toFixed(1);
   const rawOutput = ((result.stdout || '') + (result.stderr || '')).trim();
-  const output = result.status === 0 ? rawOutput.split('\n').slice(-3).join(' | ') : rawOutput.slice(-12000);
+  const failureLines = rawOutput.split('\n').filter((line) => /^(not ok |# fail )|AssertionError|TestContext\.<anonymous>|^  error:|^  stack:/.test(line));
+  const output = result.status === 0 ? rawOutput.split('\n').slice(-3).join(' | ') : failureLines.join('\n') + '\n--- final output ---\n' + rawOutput.slice(-1500);
   if (result.status === 0) report.push({ name, status: 'PASS (' + seconds + 's)', output });
   else { report.push({ name, status: 'FAILED (' + seconds + 's)', output }); failed = name; }
 }
