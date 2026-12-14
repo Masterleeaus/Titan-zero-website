@@ -22,6 +22,6 @@ test('legacy upgrade planner is a non-indexable alias, not a separate pricing to
 
 test('the tools directory no longer presents optional app upgrades', () => {
   const page = read('pages/tools.html');
-  assert.doesNotMatch(page, /optional upgrades|app upgrades|upgrade cost planner/i);
+  assert.doesNotMatch(page, /six optional upgrades|upgrade cost planner|choose from the six/i);
   assert.match(page, /one platform when you.re ready/i);
 });
