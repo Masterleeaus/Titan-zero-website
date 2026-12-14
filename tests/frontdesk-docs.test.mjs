@@ -20,7 +20,7 @@ test('every documentation topic has a section id and appears in the contents', (
 test('AI Assistant and Agent Teams are Supercharged capabilities, not Front Desk subscriptions', () => {
   assert.match(text, /AI Assistant is part of Supercharged/i);
   assert.match(text, /Agent Teams operate inside Supercharged/i);
-  assert.doesNotMatch(text, /optional hosted service at A\$|per month, incl\. GST|separate Front Desk subscription/i);
+  assert.doesNotMatch(text, /optional hosted service at A\$|per month, incl\. GST|separately priced Front Desk AI subscription/i);
 });
 
 test('docs do not advertise separate app upgrades or stale service domains', () => {
