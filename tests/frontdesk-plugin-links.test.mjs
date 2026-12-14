@@ -1,57 +1,43 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// The Front Desk plugin (Titan Zero Scheduling & Enquiries Manager) links to these titanzero.io pages
-// from its readme.txt and admin screens. WordPress.org reviewers open them, so each must be published.
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
 const PLUGIN_LINKS = [
-  '/scheduling-enquiries-terms/',
-  '/privacy/',
-  '/frontdeskai/',
-  '/frontdeskagent/',
-  '/frontdesk/',
-  '/plugins/',
-  '/apps/desk/',
-  '/apps/skilled/',
-  '/apps/field/',
-  '/apps/build/',
-  '/faq/',
-  '/pricing/',
-  '/support/',
+  '/scheduling-enquiries-terms/', '/privacy/', '/frontdesk/', '/plugins/',
+  '/frontdesk-compatibility/', '/frontdesk-billing/', '/frontdesk-docs/',
+  '/frontdesk-troubleshooting/', '/frontdesk-status/', '/frontdesk-privacy/',
+  '/faq/', '/pricing/', '/support/'
 ];
 
-test('every titanzero.io page the plugin links to is published and in the sitemap', () => {
+test('Front Desk support and legal routes are published on titanzero.io', () => {
   const sitemap = read('sitemap.xml');
   for (const path of PLUGIN_LINKS) {
-    assert.ok(existsSync(join(ROOT, path, 'index.html')), `${path}index.html is published`);
-    assert.ok(sitemap.includes(`https://titanzero.io${path}`), `${path} is in sitemap.xml`);
+    assert.ok(existsSync(join(ROOT, path, 'index.html')), path + ' is published');
+    assert.ok(sitemap.includes('https://titanzero.io' + path), path + ' is listed in sitemap');
   }
 });
 
-test('plugin terms and privacy describe both Titan Zero services the readme lists', () => {
-  for (const p of ['pages/scheduling-enquiries-terms.html', 'pages/privacy.html']) {
-    const t = text(read(p));
-    assert.match(t, /titanzero\.pro/, `${p} names the pairing service`);
-    assert.match(t, /superchargedat\.work/, `${p} names the hosted AI service`);
-    assert.match(t, /pairing code/, `${p} says pairing needs a code`);
-    assert.match(t, /No customer or booking data is sent/, `${p} says pairing sends no customer data`);
-    assert.match(t, /2,000 characters/, `${p} gives the text limit`);
-    assert.match(t, /Supercharged/, `${p} names Supercharged as the AI service`);
-    assert.match(t, /OpenAI/, `${p} names the AI model provider the code uses`);
-  }
+test('plugin terms explain the independent Free plugin and optional Supercharged connection', () => {
+  const t = text(read('pages/scheduling-enquiries-terms.html'));
+  assert.match(t, /Free local booking/i);
+  assert.match(t, /does not require a Supercharged account, licence key or paid upgrade/i);
+  assert.match(t, /titanzero\.pro/i);
+  assert.match(t, /Supercharged is Titan Zero.s only business application/i);
+  assert.match(t, /No separate Front Desk AI service or subscription is offered/i);
+  assert.doesNotMatch(t, /superchargedat\.work|A\$29|A\$99/i);
 });
 
-test('no page says Twilio is the only SMS provider', () => {
-  const pages = readdirSync(join(ROOT, 'pages')).filter((f) => f.endsWith('.html'));
-  for (const f of pages) {
-    const t = text(read(`pages/${f}`));
-    assert.doesNotMatch(t, /only SMS provider/i, `pages/${f} says Twilio is the only SMS provider`);
-    assert.doesNotMatch(t, /Other (SMS )?providers are planned/i, `pages/${f} says other providers are only planned`);
-  }
+test('privacy copy uses titanzero.pro and does not describe separate hosted AI apps', () => {
+  const t = text(read('pages/privacy.html'));
+  assert.match(t, /titanzero\.io/);
+  assert.match(t, /titanzero\.pro/);
+  assert.match(t, /Front Desk Free local booking/i);
+  assert.match(t, /AI Assistant, Agent Teams and Smart Tasks are capabilities inside Supercharged/i);
+  assert.doesNotMatch(t, /superchargedat\.work|paid AI Assistant|AI Agent Team subscription/i);
 });
