@@ -33,7 +33,8 @@ for (const [name, command] of steps) {
   const started = Date.now();
   const result = spawnSync(cmd, args, { cwd: ROOT, env: process.env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   const seconds = ((Date.now() - started) / 1000).toFixed(1);
-  const output = ((result.stdout || '') + (result.stderr || '')).trim().split('\n').slice(-3).join(' | ');
+  const rawOutput = ((result.stdout || '') + (result.stderr || '')).trim();
+  const output = result.status === 0 ? rawOutput.split('\n').slice(-3).join(' | ') : rawOutput.slice(-12000);
   if (result.status === 0) report.push({ name, status: 'PASS (' + seconds + 's)', output });
   else { report.push({ name, status: 'FAILED (' + seconds + 's)', output }); failed = name; }
 }
@@ -43,7 +44,7 @@ console.log('Commit: ' + (spawnSync('git', ['rev-parse', '--short', 'HEAD'], { c
 console.log('');
 for (const row of report) {
   console.log(row.status + '  ' + row.name);
-  if (row.output && !row.status.startsWith('not run')) console.log('    ' + row.output.slice(0, 300));
+  if (row.output && !row.status.startsWith('not run')) console.log(row.status.startsWith('FAILED') ? row.output : '    ' + row.output.slice(0, 300));
 }
 console.log('');
 if (failed) {
