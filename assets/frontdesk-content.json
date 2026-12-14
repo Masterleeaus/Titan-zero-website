@@ -58,8 +58,8 @@
       "answer": "Deactivate and delete it from the WordPress Plugins screen. Uninstalling keeps your bookings and settings. To delete the plugin's tables and settings as well, add define( 'TZ_DELETE_DATA_ON_UNINSTALL', true ) to wp-config.php before you delete the plugin."
     },
     {
-      "question": "What does each AI service cost?",
-      "answer": "The Assistant is A$29 per month, and the Agent Team is A$99 per month, both including GST. The Agent Team includes the Assistant. Both are in development and not yet available to buy."
+      "question": "Are AI capabilities separate Front Desk upgrades?",
+      "answer": "No. AI Assistant, Agent Teams and Smart Tasks are capabilities inside Supercharged. No separate Front Desk AI subscription is offered; availability and pricing follow Supercharged entitlements and will be published once approved."
     }
   ]
 }
