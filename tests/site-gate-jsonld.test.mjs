@@ -23,6 +23,10 @@ test('aggregateRating and review claims fail, even nested', () => {
 
 test('plugin pages reject unapproved prices and accept approved ones', () => {
   assert.equal(jsonLdProblems(block({ offers: { price: 49 } }), 'frontdesk/index.html').length, 1);
-  assert.deepEqual(jsonLdProblems(block({ offers: { price: 29 } }), 'frontdesk/index.html'), []);
+  assert.deepEqual(jsonLdProblems(block({ offers: { price: 0 } }), 'frontdesk/index.html'), []);
+  assert.deepEqual(jsonLdProblems(block({ offers: { price: '0.00' } }), 'frontdesk/index.html'), []);
+  for (const price of [29, 79, 99, 199, 249, '', null, false]) {
+    assert.equal(jsonLdProblems(block({ offers: { price } }), 'frontdesk/index.html').length, 1);
+  }
   assert.deepEqual(jsonLdProblems(block({ offers: { price: 49 } }), 'pricing/index.html'), []);
 });

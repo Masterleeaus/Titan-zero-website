@@ -18,7 +18,9 @@ import { auditSite } from './seo-audit.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://titanzero.io';
-const APPROVED_AMOUNTS = new Set([19, 79, 29, 99, 39, 129]);
+// Only the independent Free offer is approved for public sale today. Managed/BYOK
+// prices are targets in commercial_catalogue, not live offers until activation evidence.
+const APPROVED_AMOUNTS = new Set([0]);
 // Pages where every A$ figure is a plugin or Front Desk price. Titan BOS plan pages use other prices.
 const PLUGIN_PRICE_PAGE = /^(frontdesk\w*|plugins|apps\/[^/]+)\/index\.html$/;
 
@@ -75,7 +77,7 @@ export function jsonLdProblems(html, file = 'page') {
         if (key === 'aggregateRating' || key === 'review' || key === 'reviews') {
           problems.push(`${file}: JSON-LD must not contain ${key} (no approved ratings or testimonials)`);
         }
-        if (key === 'price' && PLUGIN_PRICE_PAGE.test(file) && !APPROVED_AMOUNTS.has(Number(value))) {
+        if (key === 'price' && PLUGIN_PRICE_PAGE.test(file) && !((typeof value === 'number' || (typeof value === 'string' && /^\d+(?:\.\d+)?$/.test(value))) && APPROVED_AMOUNTS.has(Number(value)))) {
           problems.push(`${file}: JSON-LD price ${value} is not an approved amount`);
         }
         walk(value);
