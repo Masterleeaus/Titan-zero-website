@@ -1,13 +1,50 @@
 {
-  "version": "2026-12-14",
-  "source": "Architecture decision 2026-12-14: Supercharged is the only Titan Zero business application. Front Desk is the optional WordPress plugin and independent Free local booking channel. AI capabilities are platform capabilities, not separately priced Front Desk upgrades. Do not publish unapproved platform pricing.",
+  "version": "2026-12-19",
+  "source": "Titan Zero #707 and plugin #584; one native platform, independent Free plugin, two paid tiers with optional BYOK AI. No checkout activation.",
   "plugin": {
     "id": "frontdesk-free",
-    "name": "Front Desk",
+    "name": "Scheduling & Enquiries Manager",
     "route": "/frontdesk/",
     "price": "Free",
-    "note": "One WordPress plugin and distribution channel. Free local booking works independently; optional connected features use Supercharged."
+    "note": "Free local booking and deterministic Smart Tasks work independently; optional paid hosted features use Titan Zero."
   },
   "bands": {},
-  "upgrades": []
+  "upgrades": [],
+  "commercial_catalogue": {
+    "currency": "AUD",
+    "status": "approved target; checkout and GST verification pending",
+    "default_ai_funding": "managed",
+    "founding_months": 12,
+    "communications_funding": "customer_direct",
+    "plans": {
+      "assistant": {
+        "managed": {
+          "monthly": 99,
+          "annual": 990,
+          "founding_monthly": 79,
+          "monthly_ai_allowance": 20
+        },
+        "byok": {
+          "monthly": 79,
+          "annual": 790,
+          "founding_monthly": 59,
+          "monthly_ai_allowance": 0
+        }
+      },
+      "agent_team": {
+        "managed": {
+          "monthly": 249,
+          "annual": 2490,
+          "founding_monthly": 199,
+          "monthly_ai_allowance": 50
+        },
+        "byok": {
+          "monthly": 199,
+          "annual": 1990,
+          "founding_monthly": 149,
+          "monthly_ai_allowance": 0
+        }
+      }
+    }
+  }
 }
