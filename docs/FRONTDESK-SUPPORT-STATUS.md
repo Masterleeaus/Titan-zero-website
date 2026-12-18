@@ -1,5 +1,12 @@
 # Front Desk documentation and status (issue #14)
 
+## Current commercial and product authority — 19 December 2026
+
+[Titan Zero #707](https://github.com/Masterleeaus/Titan-Zero/issues/707) and [plugin #584](https://github.com/Masterleeaus/Scheduling-Enquiries-Manager/issues/584) supersede older product and pricing language below. One Titan Zero hosted app, one independent Free WordPress plugin, two paid tiers with two funding modes: Assistant A$99 managed or A$79 BYOK; Team A$249 managed or A# Front Desk documentation and status (issue #14)
+99 BYOK. Annual A$990/790 and A$2490/1990, founding monthly A$79/59 and A# Front Desk documentation and status (issue #14)
+99/149 for 12 months. Managed monthly AI provider-cost allowance A$20/A$50 total per business, Team includes Assistant. Communications are customer-funded and directly billed; plugin-origin voice/missed-call excluded. Free is local deterministic Smart Tasks, no hosted AI allowance. Only publish verified features, prices and checkout; use existing logical quotas from #707 and canonical source/generated parity. Quotes/invoices/payments and hosted PWA are native paid Titan Zero workflows, not separate plugins.
+
+
 Status as of 2026-11-18. This file is the status record. All topics now live on one route, `/frontdesk-docs/`. Rows marked Open still need the plugin or billing work.
 
 Version data: `assets/upgrade-catalogue.json` (version 2026-11-18). That file is the source for upgrade names, routes, AI prices and status.
