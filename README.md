@@ -36,12 +36,12 @@ Each local tool is permanently free, independent of siblings and account. One op
 
 ## Approved pricing targets (AUD)
 
-| Plan | Managed AI monthly | BYOK monthly | Managed annual | BYOK annual | Included monthly AI allowance |
+| Plan | Managed AI monthly | BYOK monthly | Managed annual | BYOK annual | AI budget policy |
 |---|---:|---:|---:|---:|---:|
-| Assistant | 99 | 79 | 990 | 790 | 20 |
-| Team | 249 | 199 | 2490 | 1990 | 50 |
+| Assistant | 99 | 79 | 990 | 790 | Mandatory owner company budget; managed internal ceiling |
+| Team | 249 | 199 | 2490 | 1990 | Mandatory owner company budget; managed internal ceiling |
 
-Founding monthly for first 12 months: Assistant 79 managed / 59 BYOK; Team 199 managed / 149 BYOK. Two paid tiers, funding choice, no bundled communications. Free remains local and uncapped. Canonical catalogue [#707](https://github.com/Masterleeaus/Titan-Zero/issues/707); logical quotas unchanged. Do not publish live checkout until GST, costs and billing are verified.
+Founding monthly for first 12 months: Assistant 79 managed / 59 BYOK; Team 199 managed / 149 BYOK. Two paid tiers, funding choice, no bundled communications. Free remains local and uncapped. Both funding modes require owner-configured monthly company budgets and per-request limits; managed also requires an approved internal cost ceiling. No fixed included provider-cost allowance is approved. Canonical catalogue [#707](https://github.com/Masterleeaus/Titan-Zero/issues/707); logical quotas unchanged. Do not publish live checkout until GST, costs and billing are verified.
 
 ## What the public site should communicate
 
