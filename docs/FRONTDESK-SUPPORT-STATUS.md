@@ -31,3 +31,7 @@ Rules for any page in this set:
 - Prices come only from `assets/upgrade-catalogue.json`.
 
 Follow-up: see the issue comment for issue #14 for the list of routes to build.
+
+
+## Current support scope
+One native Titan Zero platform, independent Free plugin, managed AI or optional BYOK for paid tiers. Support categories: plugin install/local booking, secure pairing, native business workflows, Customer Manager/PWA, paid entitlement and provider configuration, privacy and downgrade. Historical route/version observations above are not live certification; #14/#91/#182 own actual verification. Use /support/ and do not publish unverified paid checkout.
