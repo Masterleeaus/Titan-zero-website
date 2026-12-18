@@ -18,7 +18,16 @@
 
 ## Current product catalogue
 
-Free is the independent local WordPress plugin with deterministic Smart Tasks and no Titan-funded hosted usage. Assistant and Team are the two paid Titan Zero upgrades, with customer-owned AI and communications accounts and direct provider billing. Market the Business, Field and Customer role profiles as one application, including embedded/popup Customer Manager and installable PWA. Present the enquiry-to-payment journey, three genuine quote packages, flexible/standard/priority bookings and economically justified payment incentives. Only advertise verified capabilities and approved prices.
+Free is the independent local WordPress plugin with deterministic Smart Tasks and no Titan-funded hosted usage. Assistant and Team are the two paid Titan Zero upgrades, with Titan-managed AI by default and optional discounted BYOK AI. Communications remain customer-funded with direct provider billing; plugin-origin plans exclude voice and missed-call automation. Market the Business, Field and Customer role profiles as one application, including embedded/popup Customer Manager and installable PWA. Present the enquiry-to-payment journey, three genuine quote packages, flexible/standard/priority bookings and economically justified payment incentives. Only advertise verified capabilities and approved prices.
+
+## Approved pricing targets (AUD)
+
+| Plan | Managed AI monthly | BYOK monthly | Managed annual | BYOK annual | Included monthly AI allowance |
+|---|---:|---:|---:|---:|---:|
+| Assistant | 99 | 79 | 990 | 790 | 20 |
+| Team | 249 | 199 | 2490 | 1990 | 50 |
+
+Founding monthly for first 12 months: Assistant 79 managed / 59 BYOK; Team 199 managed / 149 BYOK. Two paid tiers, funding choice, no bundled communications. Free remains local and uncapped. Canonical catalogue [#707](https://github.com/Masterleeaus/Titan-Zero/issues/707); logical quotas unchanged. Do not publish live checkout until GST, costs and billing are verified.
 
 ## What the public site should communicate
 
