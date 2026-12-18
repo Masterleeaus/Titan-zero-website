@@ -502,23 +502,38 @@ const none = { assistant: false, agent: false, supercharged: false, scheduled: f
 
 const catalogue = JSON.parse(readFileSync(new URL('../assets/upgrade-catalogue.json', import.meta.url), 'utf8'));
 
-test('upgrades: AI bands match the approved catalogue, so the planner cannot drift from it', () => {
-  const names = Object.keys(catalogue.bands).map((k) => k.toLowerCase()).sort();
-  assert.deepEqual(Object.keys(P.AI_BANDS).sort(), names);
-  for (const [name, band] of Object.entries(catalogue.bands)) {
-    assert.equal(P.AI_BANDS[name.toLowerCase()].assistant, band.assistant, `${name} Assistant`);
-    assert.equal(P.AI_BANDS[name.toLowerCase()].agent, band.agentTeam, `${name} Agent Team`);
-  }
+test('current commercial catalogue has two tiers, two funding modes and no legacy app offers', () => {
+  assert.deepEqual(catalogue.bands, {});
+  assert.deepEqual(catalogue.upgrades, []);
+  const commercial = catalogue.commercial_catalogue;
+  assert.equal(commercial.currency, 'AUD');
+  assert.equal(commercial.default_ai_funding, 'managed');
+  assert.equal(commercial.communications_funding, 'customer_direct');
+  assert.equal(commercial.founding_months, 12);
+  assert.deepEqual(commercial.plans, {
+    assistant: {
+      managed: { monthly: 99, annual: 990, founding_monthly: 79, monthly_ai_allowance: 20 },
+      byok: { monthly: 79, annual: 790, founding_monthly: 59, monthly_ai_allowance: 0 },
+    },
+    agent_team: {
+      managed: { monthly: 249, annual: 2490, founding_monthly: 199, monthly_ai_allowance: 50 },
+      byok: { monthly: 199, annual: 1990, founding_monthly: 149, monthly_ai_allowance: 0 },
+    },
+  });
 });
 
-test('upgrades: every app upgrade in the catalogue has no price, so the planner shows request quote', () => {
-  const apps = catalogue.upgrades.filter((u) => u.type === 'connected-app');
-  assert.equal(apps.length, 4);
-  for (const app of apps) assert.equal(app.priceMonthly, null, app.id);
-  const r = P.upgradePlan({ ...none, supercharged: true, scheduled: true, sorted: true, skilled: true });
-  assert.equal(r.summary[2].v, 4);
+test('retired planner is not an active commercial calculator', () => {
+  const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  const retired = read('tools/titan-zero-upgrade-planner/index.html');
+  assert.match(retired, /content="noindex,follow"/);
+  assert.match(retired, /href="https:\/\/titanzero\.io\/pricing\//);
+  assert.doesNotMatch(retired, /planner-calcs\.js|upgrade-selector\.js/);
+  assert.doesNotMatch(read('tools/index.html'), /titan-zero-upgrade-planner/);
+  assert.doesNotMatch(read('pages/frontdesk.html'), /upgrade-selector\.js/);
 });
 
+// Keep the historical calculation regression cases below: they test archived arithmetic,
+// not the current subscription catalogue or a supported checkout route.
 test('upgrades: extremes are accepted at the limit and refused above it', () => {
   assert.equal(P.upgradePlan({ ...none, hoursSavedPerWeek: 168, valuePerHour: 10000 }).ok, true);
   assert.equal(P.upgradePlan({ ...none, hoursSavedPerWeek: 169 }).ok, false);
@@ -538,7 +553,7 @@ test('upgrades: nothing selected is a free foundation with no fees', () => {
   assert.equal(r.summary[2].v, 0);
 });
 
-test('upgrades: approved AI bands are used exactly, including GST', () => {
+test('legacy upgrades: historical AI band arithmetic and GST remain reproducible', () => {
   const light = P.upgradePlan({ ...none, assistant: true, assistantBand: 'light' });
   assert.equal(light.headline.v, 19);
   const heavy = P.upgradePlan({ ...none, agent: true, agentBand: 'heavy' });
