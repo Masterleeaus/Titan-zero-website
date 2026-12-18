@@ -78,3 +78,20 @@ test('flows: a receivables transfer carries the ageing and collection shares use
   assert.deepEqual(plan.applied.map((item) => item.key).sort(), ['age_d31_60', 'collect_d31_60']);
   assert.equal(plan.missing.length, 6);
 });
+
+test('plan: validates malformed assumption values even if marked checked', () => {
+  const checked = { ok: true, value: { vertical: 'cleaning', assumptions: { taxRate: 'ten' } } };
+  assert.equal(E.planTransfer('job-cost-to-quote', checked, 'cleaning').ok, false);
+});
+
+test('apply: rejects wrong keys and invalid values atomically, and rechecks the active service type', () => {
+  const before = profile();
+  const plan = E.planTransfer('job-cost-to-quote', file({ overhead: 40 }), 'cleaning');
+  for (const item of [{ key: 'adminHours', value: 3 }, { key: 'taxRate', value: 'ten' }, { key: 'overhead', value: 12 }]) {
+    assert.throws(() => E.applyTransfer(before, { ...plan, applied: [...plan.applied, item] }), TypeError);
+    assert.deepEqual(before, profile());
+  }
+  const changedService = { ...before, activeVertical: 'plumbing' };
+  assert.throws(() => E.applyTransfer(changedService, plan), TypeError);
+  assert.deepEqual(changedService.assumptions, before.assumptions);
+});

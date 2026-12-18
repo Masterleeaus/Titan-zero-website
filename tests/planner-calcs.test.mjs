@@ -1,6 +1,7 @@
 // Regression tests for the planners in issues #34-#41 (assets/planner-calcs.js).
 // Pure functions only: no DOM, no network, no storage.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
 
@@ -62,6 +63,38 @@ test('service pricing: GST adds 10% to the including-GST column, rounded to cent
   assert.equal(row[2].v, 0.06); // GST on 5 cents is 0.5 cent, rounded to 1 cent, so 6 cents
 });
 
+test('service pricing (#34): extreme but valid inputs stay finite and in order', () => {
+  const r = P.servicePricing({ ...basePricing, labourHours: 10000, labourRate: 1000000, materials: 1000000, travel: 1000000, equipment: 1000000, overhead: 1000000, contingencyPct: 100, targetMarginPct: 99.99, discountPct: 99.99 });
+  assert.equal(r.ok, true);
+  const cost = summary(r, 'True unit cost, excluding GST').v;
+  const target = summary(r, 'Recommended price at target margin').v;
+  assert.ok(Number.isFinite(cost) && Number.isFinite(target), 'no Infinity or NaN');
+  assert.ok(target >= cost, 'target price is never below cost');
+  const list = cell(r, 'List price before discount')[1].v;
+  const after = cell(r, 'Price after discount')[1].v;
+  assert.ok(after <= list && after > 0, 'discounted price stays below list and above zero');
+});
+
+test('service pricing (#34): contingency applies to direct cost only, and overhead is added once', () => {
+  const r = P.servicePricing({ ...basePricing, labourHours: 1, labourRate: 100, materials: 50, contingencyPct: 100, overhead: 25 });
+  // direct = 150, contingency = 150, overhead = 25, unit cost = 325
+  assert.equal(summary(r, 'True unit cost, excluding GST').v, 325);
+});
+
+test('service pricing (#34): a discount of 99.99% still gives a list price that is rounded to the cent', () => {
+  const r = P.servicePricing({ ...basePricing, labourHours: 1, labourRate: 100, targetMarginPct: 20, discountPct: 99.99 });
+  const list = cell(r, 'List price before discount')[1].v;
+  assert.equal(Math.round(list * 100), list * 100, 'list price is whole cents');
+  assert.ok(list > 0);
+});
+
+test('service pricing (#34): GST inclusive column is the ex-GST figure plus 10%, to the cent, with no drift on odd cents', () => {
+  const r = P.servicePricing({ ...basePricing, labourHours: 1, labourRate: 0.01, gst: 'yes' });
+  const floor = cell(r, 'Floor price (covers cost, no margin)');
+  assert.equal(floor[1].v, 0.01);
+  assert.equal(floor[2].v, 0.01, '10% of one cent rounds to zero cents');
+});
+
 test('service pricing: rejects money with more than two decimals and negative values', () => {
   assert.equal(P.servicePricing({ ...basePricing, labourRate: 45.555 }).ok, false);
   assert.equal(P.servicePricing({ ...basePricing, materials: -1 }).ok, false);
@@ -115,6 +148,72 @@ test('booking revenue: pair reports the monthly contribution difference', () => 
 // ---- #36 travel and route cost ----------------------------------------------
 const travel = { jobsPerDay: 0, jobHours: 0, wageRate: 0, vehicleCostPerKm: 0, paidHoursPerDay: 0, daysPerWeek: 0, gapKm: 0, gapMinutes: 0, setupMinutes: 0 };
 
+// ---- #35 booking revenue: fixtures, extremes, GST and bounds
+const bookingBase = { bookingsPerWeek: 0, serviceValue: 0, costPerJob: 0, noShowPct: 0, cancelPct: 0, rebookPct: 0, depositPct: 0 };
+
+test('booking revenue (#35): a representative week matches the hand-worked figures', () => {
+  // 20 bookings at A$180. 8% no-show and 4% cancelled leave 2.4 lost bookings. 40% are rebooked,
+  // so 0.96 are rebooked and 1.44 are unrecovered. A quarter of the unrecovered value is recovered by deposit.
+  // Completed = 17.6 + 0.96 = 18.56 jobs at A$180 = A$3,340.80. Deposits = 1.44 x 25% x A$180 = A$64.80.
+  // Cash = A$3,405.60. Job cost = 18.56 x A$70 = A$1,299.20. Contribution = A$2,106.40 a week.
+  const r = P.bookingRevenue({ ...bookingBase, bookingsPerWeek: 20, serviceValue: 180, costPerJob: 70, noShowPct: 8, cancelPct: 4, rebookPct: 40, depositPct: 25 });
+  assert.equal(r.ok, true);
+  assert.equal(cell(r, 'Booked value')[1].v, 3600);
+  assert.equal(cell(r, 'Lost to no-show or cancellation')[1].v, 432);
+  assert.equal(cell(r, 'Completed revenue (includes rebooked jobs)')[1].v, 3340.8);
+  assert.equal(cell(r, 'Deposits or fees recovered')[1].v, 64.8);
+  assert.equal(cell(r, 'Cash collected')[1].v, 3405.6);
+  assert.equal(cell(r, 'Job cost for completed work')[1].v, 1299.2);
+  assert.equal(cell(r, 'Contribution after job cost')[1].v, 2106.4);
+  // Monthly = weekly x 52 / 12 = 9,127.73 (rounded to the cent)
+  assert.equal(r.headline.v, 9127.73);
+});
+
+test('booking revenue (#35): 100% no-show with 100% rebooked recovers the whole booked value', () => {
+  const r = P.bookingRevenue({ ...bookingBase, bookingsPerWeek: 10, serviceValue: 100, costPerJob: 40, noShowPct: 100, rebookPct: 100 });
+  assert.equal(cell(r, 'Completed revenue (includes rebooked jobs)')[1].v, 1000);
+  assert.equal(cell(r, 'Deposits or fees recovered')[1].v, 0);
+  assert.equal(cell(r, 'Contribution after job cost')[1].v, 600);
+});
+
+test('booking revenue (#35): 100% deposit on unrecovered value with 100% no-show and 0% rebook counts the deposit once', () => {
+  const r = P.bookingRevenue({ ...bookingBase, bookingsPerWeek: 10, serviceValue: 100, costPerJob: 40, noShowPct: 100, depositPct: 100 });
+  assert.equal(cell(r, 'Completed revenue (includes rebooked jobs)')[1].v, 0);
+  assert.equal(cell(r, 'Deposits or fees recovered')[1].v, 1000);
+  assert.equal(cell(r, 'Cash collected')[1].v, 1000);
+  assert.equal(cell(r, 'Job cost for completed work')[1].v, 0, 'no completed jobs means no job cost');
+});
+
+test('booking revenue (#35): extreme but valid inputs stay finite and in cents', () => {
+  const r = P.bookingRevenue({ ...bookingBase, bookingsPerWeek: 100000, serviceValue: 1000000, costPerJob: 999999.99, noShowPct: 50, cancelPct: 50, rebookPct: 100, depositPct: 100 });
+  assert.equal(r.ok, true);
+  for (const value of [r.headline.v, ...r.summary.map((x) => x.v)]) {
+    assert.ok(Number.isFinite(value), 'finite');
+    assert.equal(Math.round(value * 100), value * 100, 'whole cents');
+  }
+});
+
+test('booking revenue (#35): no GST is added to the service value, so cash is the value times completed jobs', () => {
+  const r = P.bookingRevenue({ ...bookingBase, bookingsPerWeek: 5, serviceValue: 100, costPerJob: 0 });
+  assert.equal(cell(r, 'Cash collected')[1].v, 500, 'no 10% added');
+  assert.ok(r.notes.some((n) => /excluding GST/.test(n)), 'the result tells the user the figures exclude GST');
+});
+
+test('booking revenue (#35): rates outside 0 to 100 are refused, including the rebook and deposit shares', () => {
+  for (const change of [{ rebookPct: 101 }, { depositPct: -1 }, { cancelPct: 100.5 }, { noShowPct: -0.1 }]) {
+    const r = P.bookingRevenue({ ...bookingBase, bookingsPerWeek: 10, serviceValue: 100, costPerJob: 40, ...change });
+    assert.equal(r.ok, false, JSON.stringify(change));
+  }
+});
+
+test('booking revenue (#35): a current and a scenario week are both computed and the difference is the monthly contribution gap', () => {
+  const current = P.bookingRevenue({ ...bookingBase, bookingsPerWeek: 20, serviceValue: 180, costPerJob: 70, noShowPct: 8, cancelPct: 4 });
+  const scenario = P.bookingRevenue({ ...bookingBase, bookingsPerWeek: 20, serviceValue: 180, costPerJob: 70, noShowPct: 8, cancelPct: 4, rebookPct: 40, depositPct: 25 });
+  const [gap] = P.definitions['booking-revenue'].pair(current, scenario);
+  assert.equal(gap.v, Math.round((scenario.headline.v - current.headline.v) * 100) / 100);
+  assert.ok(gap.v > 0, 'recovery improves contribution in this fixture');
+});
+
 test('travel: zero jobs and zero rates give zero cost and no overrun', () => {
   const r = P.travelRoute(travel);
   assert.equal(r.ok, true);
@@ -161,7 +260,7 @@ test('travel: rejects a negative wage and out-of-range days', () => {
 });
 
 // ---- #37 recurring service revenue ------------------------------------------
-const recurring = { clients: 0, frequency: 'monthly', price: 0, variableCost: 0, cancelPct: 0, churnPct: 0, newClients: 0, collectedSamePct: 100, rateChangePct: 0, rateChangeMonth: 0 };
+const recurring = { weeklyClients: 0, fortnightlyClients: 0, monthlyClients: 0, price: 0, variableCost: 0, cancelPct: 0, churnPct: 0, newClients: 0, newFrequency: 'monthly', collectedSamePct: 100, rateChangePct: 0, rateChangeMonth: 0 };
 
 test('recurring: zero clients give zero revenue, including the deferred figure', () => {
   const r = P.recurringRevenue(recurring);
@@ -171,12 +270,12 @@ test('recurring: zero clients give zero revenue, including the deferred figure',
 });
 
 test('recurring: weekly clients use 52 visits a year, spread over 12 months', () => {
-  const r = P.recurringRevenue({ ...recurring, clients: 10, frequency: 'weekly', price: 100 });
+  const r = P.recurringRevenue({ ...recurring, weeklyClients: 10, price: 100 });
   assert.equal(r.headline.v, 51999.96); // 10 x 52/12 x 100 x 12
 });
 
 test('recurring: 100% churn with new clients leaves only the new clients in month 2 onward', () => {
-  const r = P.recurringRevenue({ ...recurring, clients: 50, frequency: 'monthly', price: 10, churnPct: 100, newClients: 3 });
+  const r = P.recurringRevenue({ ...recurring, monthlyClients: 50, price: 10, churnPct: 100, newClients: 3 });
   const rows = r.tables[0].rows;
   assert.equal(rows[0][1].v, 50);
   assert.equal(rows[1][1].v, 3);
@@ -184,14 +283,14 @@ test('recurring: 100% churn with new clients leaves only the new clients in mont
 });
 
 test('recurring: a rate change applies only from the chosen month', () => {
-  const r = P.recurringRevenue({ ...recurring, clients: 1, frequency: 'monthly', price: 100, rateChangePct: 10, rateChangeMonth: 7 });
+  const r = P.recurringRevenue({ ...recurring, monthlyClients: 1, price: 100, rateChangePct: 10, rateChangeMonth: 7 });
   const rows = r.tables[0].rows;
   assert.equal(rows[5][2].v, 100);
   assert.equal(rows[6][2].v, 110);
 });
 
 test('recurring: unpaid share is deferred, not counted as cash received', () => {
-  const r = P.recurringRevenue({ ...recurring, clients: 1, frequency: 'monthly', price: 100, collectedSamePct: 50 });
+  const r = P.recurringRevenue({ ...recurring, monthlyClients: 1, price: 100, collectedSamePct: 50 });
   assert.equal(summary(r, 'Deferred receipts at end of month 12').v, 50);
   assert.equal(r.tables[0].rows[0][6].v, 50); // month 1 cash received is half
 });
@@ -377,8 +476,60 @@ test('customer response: pairing reports differences for bookings and staff hour
   assert.equal(pairs[1].v, -10);
 });
 
+test('customer response: opt-out, quiet-hours and Spam Act narrative is shown with every result', () => {
+  const r = P.customerResponse({ ...cust, enquiries: 10 });
+  const notes = r.notes.join(' ');
+  assert.match(notes, /opt-out/);
+  assert.match(notes, /quiet hours/);
+  assert.match(notes, /Spam Act 2003/);
+  assert.match(notes, /No AI benefit is assumed or guaranteed/);
+});
+
+test('customer response: extremes are accepted at the limit and refused above it', () => {
+  assert.equal(P.customerResponse({ ...cust, enquiries: 1000000 }).ok, true);
+  assert.equal(P.customerResponse({ ...cust, enquiries: 1000001 }).ok, false);
+  assert.equal(P.customerResponse({ ...cust, enquiries: 10, followUps: 6 }).ok, false);
+});
+
+test('customer response: money is rounded to the cent once, with no float drift', () => {
+  // 3 completed bookings at A$19.99 less A$0.10 variable cost each = A$59.67; no consent, so no messages
+  const r = P.customerResponse({ ...cust, enquiries: 3, reachPhone: 100, consentPct: 0, qualifiedPct: 100, bookPct: 100, avgJobValue: 19.99, jobVariableCost: 0.1, costPerMessage: 0.1 });
+  assert.equal(r.summary[0].v, 59.67);
+});
+
 // ---- #41 upgrade configurator -----------------------------------------------
 const none = { assistant: false, agent: false, supercharged: false, scheduled: false, sorted: false, skilled: false, assistantBand: 'standard', agentBand: 'standard', hoursSavedPerWeek: 0, valuePerHour: 0 };
+
+const catalogue = JSON.parse(readFileSync(new URL('../assets/upgrade-catalogue.json', import.meta.url), 'utf8'));
+
+test('upgrades: AI bands match the approved catalogue, so the planner cannot drift from it', () => {
+  const names = Object.keys(catalogue.bands).map((k) => k.toLowerCase()).sort();
+  assert.deepEqual(Object.keys(P.AI_BANDS).sort(), names);
+  for (const [name, band] of Object.entries(catalogue.bands)) {
+    assert.equal(P.AI_BANDS[name.toLowerCase()].assistant, band.assistant, `${name} Assistant`);
+    assert.equal(P.AI_BANDS[name.toLowerCase()].agent, band.agentTeam, `${name} Agent Team`);
+  }
+});
+
+test('upgrades: every app upgrade in the catalogue has no price, so the planner shows request quote', () => {
+  const apps = catalogue.upgrades.filter((u) => u.type === 'connected-app');
+  assert.equal(apps.length, 4);
+  for (const app of apps) assert.equal(app.priceMonthly, null, app.id);
+  const r = P.upgradePlan({ ...none, supercharged: true, scheduled: true, sorted: true, skilled: true });
+  assert.equal(r.summary[2].v, 4);
+});
+
+test('upgrades: extremes are accepted at the limit and refused above it', () => {
+  assert.equal(P.upgradePlan({ ...none, hoursSavedPerWeek: 168, valuePerHour: 10000 }).ok, true);
+  assert.equal(P.upgradePlan({ ...none, hoursSavedPerWeek: 169 }).ok, false);
+  assert.equal(P.upgradePlan({ ...none, valuePerHour: 10000.01 }).ok, false);
+});
+
+test('upgrades: scenario value is rounded to the cent once, and zero hours give zero', () => {
+  const r = P.upgradePlan({ ...none, hoursSavedPerWeek: 1, valuePerHour: 33.33 });
+  assert.equal(r.summary[3].v, 144.43); // 1 x 52/12 x 33.33 = 144.4333, rounded to the cent
+  assert.equal(P.upgradePlan({ ...none, valuePerHour: 50 }).summary[3].v, 0);
+});
 
 test('upgrades: nothing selected is a free foundation with no fees', () => {
   const r = P.upgradePlan(none);

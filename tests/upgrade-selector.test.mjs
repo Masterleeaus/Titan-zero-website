@@ -1,57 +1,27 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 
-const require = createRequire(import.meta.url);
-const { summarise, formatLine } = require('../assets/upgrade-selector.js');
-const catalogue = JSON.parse(readFileSync(new URL('../assets/upgrade-catalogue.json', import.meta.url), 'utf8'));
+const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+const catalogue = JSON.parse(read('assets/upgrade-catalogue.json'));
 
-test('selector prices match the approved catalogue', () => {
-  const assistant = catalogue.upgrades.find((u) => u.id === 'assistant');
-  const agent = catalogue.upgrades.find((u) => u.id === 'agent-team');
-  assert.equal(summarise(['assistant']).aiMonthly, assistant.priceMonthly);
-  assert.equal(summarise(['agent-team']).aiMonthly, agent.priceMonthly);
-  assert.equal(summarise(['agent-team']).aiMonthly, catalogue.bands.Standard.agentTeam);
+test('separate upgrade selector is retired from Front Desk', () => {
+  assert.deepEqual(catalogue.upgrades, []);
+  assert.doesNotMatch(read('pages/frontdesk.html'), /upgrade-selector\.js/);
+  assert.doesNotMatch(read('pages/frontdesk-docs.html'), /upgrade-selector\.js/);
 });
 
-test('no selection means Front Desk Free only', () => {
-  const s = summarise([]);
-  assert.deepEqual(s.ai, []);
-  assert.equal(s.aiMonthly, 0);
-  assert.deepEqual(s.apps, []);
-  assert.match(s.notes[0], /Front Desk Free only/);
+test('legacy upgrade planner is a non-indexable alias, not a separate pricing tool', () => {
+  const page = read('tools/titan-zero-upgrade-planner/index.html');
+  assert.match(page, /content="noindex,follow"/);
+  assert.match(page, /canonical" href="https:\/\/titanzero\.io\/pricing\//);
+  assert.match(page, /Supercharged is the only business application/);
+  assert.doesNotMatch(page, /A\$29|A\$99|SortedAt\.Work|ScheduledAt\.Work|SkilledAt\.Work/);
+  assert.doesNotMatch(read('tools/index.html'), /titan-zero-upgrade-planner/);
 });
 
-test('Agent Team plus Assistant is billed once at the Agent Team price', () => {
-  const s = summarise(['assistant', 'agent-team']);
-  assert.deepEqual(s.ai.map((a) => a.id), ['agent-team']);
-  assert.equal(s.aiMonthly, 99);
-  assert.ok(s.notes.some((n) => /billed once/.test(n)));
-});
-
-test('app choices are independent, carry no price and add nothing to the total', () => {
-  const s = summarise(['supercharged', 'scheduled', 'sorted', 'skilled']);
-  assert.equal(s.apps.length, 4);
-  assert.equal(s.aiMonthly, 0);
-  assert.match(formatLine(s), /Price on request/);
-});
-
-test('all six options combine without double counting', () => {
-  const s = summarise(['assistant', 'agent-team', 'supercharged', 'scheduled', 'sorted', 'skilled']);
-  assert.equal(s.ai.length, 1);
-  assert.equal(s.apps.length, 4);
-  assert.equal(s.aiMonthly, 99);
-});
-
-test('unknown or duplicate ids are ignored and never produce a checkout', () => {
-  const s = summarise(['pro', 'assistant', 'assistant', '<script>']);
-  assert.deepEqual(s.ai.map((a) => a.id), ['assistant']);
-  assert.equal(s.aiMonthly, 29);
-  assert.equal(s.apps.length, 0);
-});
-
-test('summary never says checkout, order or payment completed', () => {
-  const text = formatLine(summarise(['assistant', 'supercharged']));
-  assert.doesNotMatch(text, /checkout|order placed|paid|provisioned/i);
+test('the tools directory no longer presents optional app upgrades', () => {
+  const page = read('pages/tools.html');
+  assert.doesNotMatch(page, /six optional upgrades|upgrade cost planner|choose from the six/i);
+  assert.match(page, /one platform when you.re ready/i);
 });
