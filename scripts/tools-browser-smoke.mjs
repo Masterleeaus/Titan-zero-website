@@ -124,7 +124,7 @@ try {
     await page.setViewport({ width: 390, height: 844 });
     await page.goto(BASE + '/tools/', { waitUntil: 'load' });
     const listed = await page.$$eval('article[data-tool]', (els) => els.filter((el) => !el.hidden).length);
-    const links = await page.$eval('article[data-tool]:not([hidden]) a[href]', (els) => els.map((el) => el.getAttribute('href')));
+    const links = await page.$$eval('article[data-tool]:not([hidden]) a[href]', (els) => els.map((el) => el.getAttribute('href')));
     const linked = new Set(links);
     const missing = expectedDirectoryLinks.filter((link) => !linked.has(link));
     check('without JavaScript all catalogued tools are listed', listed === expectedDirectoryCount, listed + ' of ' + expectedDirectoryCount);
