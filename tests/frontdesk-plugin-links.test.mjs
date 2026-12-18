@@ -26,10 +26,13 @@ test('Front Desk support and legal routes are published on titanzero.io', () => 
 test('plugin terms explain the independent Free plugin and optional Supercharged connection', () => {
   const t = text(read('pages/scheduling-enquiries-terms.html'));
   assert.match(t, /Free local booking/i);
-  assert.match(t, /does not require a Supercharged account, licence key or paid upgrade/i);
+  assert.match(t, /does not require a Titan Zero account, licence key or paid upgrade/i);
   assert.match(t, /titanzero\.pro/i);
-  assert.match(t, /Supercharged is Titan Zero.s only business application/i);
+  assert.match(t, /Titan Zero is the single native business application/i);
   assert.match(t, /No separate Front Desk AI service or subscription is offered/i);
+  assert.match(t, /managed AI or optional BYOK/i);
+  assert.match(t, /Paid billing is not activated/i);
+  assert.match(t, /missed-call automation are excluded/i);
   assert.doesNotMatch(t, /superchargedat\.work|A\$29|A\$99/i);
 });
 
