@@ -1,5 +1,12 @@
 # Titan Zero plugin build specification
 
+## Current commercial and product authority — 19 December 2026
+
+[Titan Zero #707](https://github.com/Masterleeaus/Titan-Zero/issues/707) and [plugin #584](https://github.com/Masterleeaus/Scheduling-Enquiries-Manager/issues/584) supersede older product and pricing language below. One Titan Zero hosted app, one independent Free WordPress plugin, two paid tiers with two funding modes: Assistant A$99 managed or A$79 BYOK; Team A$249 managed or A# Titan Zero plugin build specification
+99 BYOK. Annual A$990/790 and A$2490/1990, founding monthly A$79/59 and A# Titan Zero plugin build specification
+99/149 for 12 months. Managed monthly AI provider-cost allowance A$20/A$50 total per business, Team includes Assistant. Communications are customer-funded and directly billed; plugin-origin voice/missed-call excluded. Free is local deterministic Smart Tasks, no hosted AI allowance. Only publish verified features, prices and checkout; use existing logical quotas from #707 and canonical source/generated parity. Quotes/invoices/payments and hosted PWA are native paid Titan Zero workflows, not separate plugins.
+
+
 Agent-facing specification for the nine plugins on /plugins/. Generated from the same data as the page, so the two always match. Edit the data, then regenerate.
 
 ## Global rules (apply to every plugin)
@@ -8,10 +15,10 @@ Agent-facing specification for the nine plugins on /plugins/. Generated from the
 - AI upgrades are hosted subscriptions activated inside the plugin: the AI Assistant and the AI Agent Team. They are never separate plugins.
 - Deterministic code owns money, dates, permissions, consent and status. AI drafts, suggests and summarises. A person approves any change that affects a customer, a payment or pay.
 - Consent and suppression for marketing and SMS are enforced in code. AI cannot override them.
-- SMS goes through an SMS gateway the owner chooses; any gateway works, and Twilio is built in as one option. Voice uses the owner's own phone provider.
+- SMS goes through an SMS gateway the owner chooses; any gateway works, and Twilio is built in as one option. Plugin subscriptions exclude phone, voice reception and missed-call automation; independently governed native voice, if offered, must be separately verified.
 - Roles: Worker (field staff) and Manager (admin-type). Use WordPress capabilities; check every write.
 - Store personal data in the WordPress database. Send data to a hosted AI service only after the owner connects and allows it.
-- Australian dollars, GST inclusive, for all displayed prices. Rounding is set once in Quotes & Pricing and reused everywhere.
+- Australian dollars; verify GST presentation before publishing checkout prices. Rounding is set once in Quotes & Pricing and reused everywhere.
 - Every feature below needs an automated test, and the release checklist must pass before a plugin ships.
 
 ## Build order
@@ -43,7 +50,7 @@ App starting price, BYO AI and API keys, incl. GST: A$49 per app per month for S
 
 **Status:** Available from support  
 **AI workload:** Standard  
-**Summary:** Bookings, calendars, customers and enquiry handling for service businesses, with a limited free AI allowance.
+**Summary:** Bookings, calendars, customers and enquiry handling for service businesses, with local deterministic Smart Tasks and zero Titan-hosted processing.
 
 **Features** (each one needs a test):
 
@@ -52,7 +59,7 @@ App starting price, BYO AI and API keys, incl. GST: A$49 per app per month for S
 - [ ] Admin calendar, appointment list, status changes and CSV export
 - [ ] Email notifications, customer reminders and follow-ups
 - [ ] Rules-based enquiry handling
-- [ ] Text-back to missed calls through an SMS gateway you choose
+- [ ] Consent-safe follow-up to verified non-voice enquiries with customer-funded messaging; no plugin missed-call automation.
 
 **AI upgrades:**
 
