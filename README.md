@@ -11,14 +11,28 @@
 - **titanzero.io** is the public website: brand, product explanation, capability catalogue, approved pricing, acquisition, documentation, resources and support.
 - **titanzero.pro** is the Titan Zero application entry point: registration, login, account recovery and authenticated workspace.
 - **Titan Zero** is the one and only Titan Zero business application and source of truth for identity, companies, memberships, permissions, entitlements, business data, AI and integrations.
-- **Scheduling & Enquiries Manager** remains the WordPress plugin and distribution channel. Its Free local booking must work independently; optional connected/hosted features use Titan Zero's tenant-bound APIs.
+- **Scheduling & Enquiries Manager** is the first of five independent WordPress acquisition plugins. Its Free local booking must work independently; optional connected/hosted features use Titan Zero's tenant-bound APIs.
 - **Sorted, Scheduled and Skilled** are donor/source repositories. Their retained capabilities are modules inside Titan Zero, not separately marketed applications, logins, subscriptions or deployment targets.
 - **Synced, Agent Teams and Smart Tasks** are capabilities/modes inside Titan Zero, not standalone products.
 - **Central and Logto** are not part of the target architecture. Do not advertise them as login, identity or platform services.
 
 ## Current product catalogue
 
-Free is the independent local WordPress plugin with deterministic Smart Tasks and no Titan-funded hosted usage. Assistant and Team are the two paid Titan Zero upgrades, with Titan-managed AI by default and optional discounted BYOK AI. Communications remain customer-funded with direct provider billing; plugin-origin plans exclude voice and missed-call automation. Market the Business, Field and Customer role profiles as one application, including embedded/popup Customer Manager and installable PWA. Present the enquiry-to-payment journey, three genuine quote packages, flexible/standard/priority bookings and economically justified payment incentives. Only advertise verified capabilities and approved prices.
+Free comprises independently usable local WordPress tools (Scheduling first) with deterministic Smart Tasks and no Titan-funded hosted usage. Assistant and Team are the two paid Titan Zero upgrades, with Titan-managed AI by default and optional discounted BYOK AI. Communications remain customer-funded with direct provider billing; plugin-origin plans exclude voice and missed-call automation. Market the Business, Field and Customer role profiles as one application, including embedded/popup Customer Manager and installable PWA. Present the enquiry-to-payment journey, three genuine quote packages, flexible/standard/priority bookings and economically justified payment incentives. Only advertise verified capabilities and approved prices.
+
+## Five-plugin WordPress acquisition suite
+
+The [canonical suite specification](https://github.com/Masterleeaus/Titan-Zero/blob/main/docs/WORDPRESS_PLUGIN_SUITE.md) replaces the historical nine-plugin plan. Scheduling & Enquiries Manager ships first; four additional independently usable cleaning tools are planned, not advertised as released.
+
+| Order | Product repository | Customer outcome |
+| --- | --- | --- |
+| 1 | [Scheduling & Enquiries Manager](https://github.com/Masterleeaus/Scheduling-Enquiries-Manager) | Bookings and enquiries |
+| 2 | [Titan Quotes](https://github.com/Masterleeaus/Titan-Quotes) | Indicative cleaning estimates |
+| 3 | [Titan Checklists](https://github.com/Masterleeaus/Titan-Checklists) | Cleaning inspections and evidence |
+| 4 | [Titan Money](https://github.com/Masterleeaus/Titan-Money) | Manual billing and payment tracking |
+| 5 | [Titan Safety](https://github.com/Masterleeaus/Titan-Safety) | Reviewed cleaning methods and safety references, subject to approval |
+
+Each local tool is permanently free, independent of siblings and account. One optional shared connection provides native paid Titan Zero workflows; Scheduling upgrades include native quoting and payments without additional installs. Public copy must distinguish plans from released products, never promise funded usage or automatic trial access, and preserve approved pricing and consent. No separate plugin subscriptions or legacy nine-plugin catalogue. Source: [suite #1121](https://github.com/Masterleeaus/Titan-Zero/issues/1121).
 
 ## Approved pricing targets (AUD)
 
@@ -47,7 +61,7 @@ The product catalogue must describe these as Titan Zero modules. Do not show six
 
 - Every platform/login/register/account CTA points to `https://titanzero.pro`.
 - Canonical URLs, sitemap, robots, Open Graph, structured data and public support/contact links use `https://titanzero.io`.
-- Keep Scheduling & Enquiries Manager clearly separate as the WordPress plugin/distribution channel; do not present it as another hosted business app.
+- Keep the five WordPress acquisition tools clearly separate from the native platform, with Scheduling first; do not present it as another hosted business app.
 - Only publish pricing, availability, release status and provider claims that have been approved and verified.
 - Clearly distinguish planned, in-development, locally shipped, hosted and production-deployed capabilities.
 - Remove Central/Logto login claims and old multi-app subscription/upgrade claims.
