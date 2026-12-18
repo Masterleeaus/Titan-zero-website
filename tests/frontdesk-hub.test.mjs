@@ -24,9 +24,12 @@ test('connected Front Desk mode belongs to the Supercharged company workspace', 
 
 test('catalogue contains no separate AI or business-app upgrades', () => {
   assert.deepEqual(catalogue.upgrades, []);
-  assert.equal(catalogue.plugin.name, 'Front Desk');
+  assert.equal(catalogue.plugin.name, 'Scheduling & Enquiries Manager');
   assert.equal(catalogue.plugin.price, 'Free');
-  assert.match(catalogue.source, /Supercharged is the only Titan Zero business application/);
+  assert.match(catalogue.source, /one native platform/);
+  assert.equal(catalogue.commercial_catalogue.default_ai_funding, 'managed');
+  assert.equal(catalogue.commercial_catalogue.plans.assistant.managed.monthly_ai_allowance, 20);
+  assert.equal(catalogue.commercial_catalogue.plans.agent_team.managed.monthly_ai_allowance, 50);
 });
 
 test('hub does not advertise separate AI prices, app upgrades or a Pro plugin', () => {

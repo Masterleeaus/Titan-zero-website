@@ -32,8 +32,8 @@ test('every published page has the same Front Desk footer column', () => {
 });
 
 test('the product catalogue does not advertise separate connected business apps', () => {
-  assert.deepEqual(catalogue.upgrades, [], 'all business capabilities belong inside Supercharged');
-  assert.equal(catalogue.plugin.name, 'Front Desk');
+  assert.deepEqual(catalogue.upgrades, [], 'all business capabilities belong inside Titan Zero');
+  assert.equal(catalogue.plugin.name, 'Scheduling & Enquiries Manager');
   assert.equal(catalogue.plugin.price, 'Free');
 });
 
