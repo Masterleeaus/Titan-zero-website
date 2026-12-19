@@ -83,7 +83,10 @@ test('calculator pages: external addresses are identifiers only, never requests 
   const pages = readdirSync(new URL('../pages/', import.meta.url)).filter((f) => /^tool-.*\.html$/.test(f));
   for (const file of pages) {
     const html = repo('pages/' + file);
-    const attrUrls = [...html.matchAll(/\s(?:src|href|action|srcset)="(https?:\/\/[^"]+)"/gi)].map((m) => m[1]);
+    // A deliberate click to the first-party app is navigation, not a calculator network request.
+    // Never permit that origin in resource attributes, forms, preloads or executable scripts.
+    const withoutAppLinks = html.replace(/<a\b[^>]*\bhref="https:\/\/titanzero\.pro\/?"[^>]*>/gi, tag => tag.replace(/\bhref="https:\/\/titanzero\.pro\/?"/i, 'href="#"'));
+    const attrUrls = [...withoutAppLinks.matchAll(/\s(?:src|href|action|srcset)="(https?:\/\/[^"]+)"/gi)].map(m => m[1]);
     for (const url of attrUrls) assert.match(url, allowed, file + ' loads or links ' + url);
   }
 });

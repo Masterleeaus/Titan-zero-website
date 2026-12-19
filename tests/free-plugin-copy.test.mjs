@@ -11,7 +11,7 @@ const plain = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace
 test('Supercharged is the only Titan Zero business application', () => {
   for (const p of ['index.html', 'pages/platform.html', 'pages/pricing.html']) {
     const t = plain(read(p));
-    assert.match(t, /Supercharged is the only Titan Zero business application|Supercharged is the single Titan Zero business application/i, p);
+    assert.match(t, /Supercharged is the only Titan Zero business application|Supercharged is the single Titan Zero business application|Titan Zero is the single native business application/i, p);
     assert.doesNotMatch(t, /Titan Zero Core|six At\.Work apps|paid app plans/i, p);
   }
 });
@@ -28,7 +28,8 @@ test('the public copy does not market separate AI subscriptions or business apps
   const pages = readdirSync(join(ROOT, 'pages')).filter((f) => f.endsWith('.html'));
   for (const f of pages) {
     const t = plain(read('pages/' + f));
-    assert.doesNotMatch(t, /A\$29 per month|A\$99 per month|separate AI subscription/i, f);
+    assert.doesNotMatch(t, /A\$29 per month|separate AI subscription/i, f);
+    if (f !== 'pricing.html') assert.doesNotMatch(t, /A\$99 per month/i, f);
     assert.doesNotMatch(t, /superchargedat\.work/i, f);
   }
 });

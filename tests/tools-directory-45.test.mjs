@@ -16,9 +16,9 @@ const cardFor = (slug) => {
   return m ? m[0] : null;
 };
 
-test('site data holds the 19 Titan Zero calculators, each once, each with a directory card', () => {
-  assert.equal(calcs.length, 19);
-  assert.equal(new Set(slugs).size, 19);
+test('site data holds the 18 active Titan Zero calculators, each once, each with a directory card', () => {
+  assert.equal(calcs.length, 18);
+  assert.equal(new Set(slugs).size, 18);
   for (const slug of slugs) {
     assert.ok(cardFor(slug), 'no directory card for ' + slug);
     assert.ok(existsSync(new URL('tools/' + slug + '/index.html', root)), 'no published copy for ' + slug);
@@ -43,23 +43,23 @@ test('each Titan card shows exactly the next tools its site data lists', () => {
   }
 });
 
-test('upgrade block: Front Desk Free and seven SaaS upgrade links, each to a real page', () => {
+test('directory platform block links only to the native app, not separate paid upgrades', () => {
   const block = page.match(/<section class="tool-upgrades"[\s\S]*?<\/section>/);
-  assert.ok(block, 'upgrade block missing');
-  const links = [...block[0].matchAll(/<a href="([^"]+)">/g)].map((m) => m[1]);
-  assert.deepEqual(links, ['/frontdesk/', '/frontdeskai/', '/frontdeskagent/', '/apps/desk/', '/apps/build/', '/apps/field/', '/apps/skilled/', '/apps/synced/']);
-  assert.equal(links.length - 1, 7, 'seven SaaS upgrade links besides Front Desk Free');
-  for (const href of links) assert.ok(existsSync(new URL('.' + href.replace(/\/$/, '/index.html'), root)) || existsSync(new URL('.' + href.replace(/\/$/, ''), root)), 'missing page ' + href);
+  assert.ok(block, 'platform block missing');
+  const links = [...block[0].matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(links, ['https://titanzero.pro']);
+  assert.match(block[0], /one workspace/i);
+  assert.doesNotMatch(block[0], /A\$\d+|Request a quote|frontdeskai|frontdeskagent|\/apps\//i);
 });
 
-test('upgrade prices match the approved catalogue, and apps are not priced', () => {
-  const block = page.match(/<section class="tool-upgrades"[\s\S]*?<\/section>/)[0];
-  for (const item of catalogue.upgrades.filter((u) => u.priceMonthly !== null)) {
-    assert.ok(block.includes('A$' + item.priceMonthly + ' per month'), item.name + ' price');
-    assert.ok(block.includes(item.route), item.name + ' route');
-  }
-  assert.doesNotMatch(block, /A\$\d+ per month[^<]*<\/small><\/li><li><a href="\/apps/, 'apps must not carry a price');
-  assert.equal((block.match(/Request a quote/g) || []).length, 5, 'five connected apps request a quote');
+test('the retired pricing planner is absent from the active registry and directory', () => {
+  assert.deepEqual(catalogue.bands, {});
+  assert.deepEqual(catalogue.upgrades, []);
+  assert.ok(!slugs.includes('titan-zero-upgrade-planner'));
+  assert.equal(cardFor('titan-zero-upgrade-planner'), null);
+  const retired = read('tools/titan-zero-upgrade-planner/index.html');
+  assert.match(retired, /content="noindex,follow"/);
+  assert.match(retired, /canonical" href="https:\/\/titanzero\.io\/pricing\//);
 });
 
 test('copy avoids pressure and urgency wording', () => {
