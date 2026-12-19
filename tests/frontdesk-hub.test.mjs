@@ -28,8 +28,8 @@ test('catalogue contains no separate AI or business-app upgrades', () => {
   assert.equal(catalogue.plugin.price, 'Free');
   assert.match(catalogue.source, /one native platform/);
   assert.equal(catalogue.commercial_catalogue.default_ai_funding, 'managed');
-  assert.equal(catalogue.commercial_catalogue.plans.assistant.managed.monthly_ai_allowance, 20);
-  assert.equal(catalogue.commercial_catalogue.plans.agent_team.managed.monthly_ai_allowance, 50);
+  assert.equal(catalogue.commercial_catalogue.plans.assistant.managed.monthly_ai_allowance, null);
+  assert.equal(catalogue.commercial_catalogue.plans.agent_team.managed.monthly_ai_allowance, null);
 });
 
 test('hub does not advertise separate AI prices, app upgrades or a Pro plugin', () => {

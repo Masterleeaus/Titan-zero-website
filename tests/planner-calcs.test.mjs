@@ -512,12 +512,12 @@ test('current commercial catalogue has two tiers, two funding modes and no legac
   assert.equal(commercial.founding_months, 12);
   assert.deepEqual(commercial.plans, {
     assistant: {
-      managed: { monthly: 99, annual: 990, founding_monthly: 79, monthly_ai_allowance: 20 },
-      byok: { monthly: 79, annual: 790, founding_monthly: 59, monthly_ai_allowance: 0 },
+      managed: { monthly: 99, annual: 990, founding_monthly: 79, monthly_ai_allowance: null },
+      byok: { monthly: 79, annual: 790, founding_monthly: 59, monthly_ai_allowance: null },
     },
     agent_team: {
-      managed: { monthly: 249, annual: 2490, founding_monthly: 199, monthly_ai_allowance: 50 },
-      byok: { monthly: 199, annual: 1990, founding_monthly: 149, monthly_ai_allowance: 0 },
+      managed: { monthly: 249, annual: 2490, founding_monthly: 199, monthly_ai_allowance: null },
+      byok: { monthly: 199, annual: 1990, founding_monthly: 149, monthly_ai_allowance: null },
     },
   });
 });

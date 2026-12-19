@@ -25,9 +25,28 @@ test('approved pricing targets match catalogue; checkout stays inactive', () => 
   const catalogue = JSON.parse(readFileSync(join(ROOT, 'assets/upgrade-catalogue.json'), 'utf8')).commercial_catalogue;
   for (const plan of Object.values(catalogue.plans)) {
     for (const mode of Object.values(plan)) assert.ok(html.includes('A$' + mode.monthly));
-    assert.ok(html.includes('A$' + plan.managed.monthly_ai_allowance));
+    for (const mode of Object.values(plan)) assert.equal(mode.monthly_ai_allowance, null);
   }
   assert.match(html, /not currently purchasable offers/);
   assert.match(html, /Paid subscriptions are not yet available to purchase/);
   assert.doesNotMatch(html, /href="[^"]*checkout/i);
+});
+
+test('pricing and fair-use separate approved budgets, funding and logical quotas', () => {
+  const catalogue = JSON.parse(readFileSync(join(ROOT, 'assets/upgrade-catalogue.json'), 'utf8')).commercial_catalogue;
+  assert.deepEqual(catalogue.ai_budget_policy.owner_monthly_company_budget_required_for, ['managed', 'byok']);
+  assert.equal(catalogue.ai_budget_policy.managed_internal_ceiling_required, true);
+  assert.equal(catalogue.ai_budget_policy.per_request_limits_required, true);
+  assert.equal(catalogue.ai_budget_policy.byok_fixed_titan_plan_ceiling, false);
+  assert.equal(catalogue.ai_budget_policy.fixed_included_provider_allowance_approved, false);
+  const fairUse = readFileSync(join(ROOT, 'pages/fair-use.html'), 'utf8');
+  assert.equal(readFileSync(join(ROOT, 'pricing/index.html'), 'utf8'), html);
+  assert.equal(readFileSync(join(ROOT, 'fair-use/index.html'), 'utf8'), fairUse);
+  for (const page of [html, fairUse]) {
+    assert.match(page, /owner-set monthly company AI budget and per-request limits/);
+    assert.match(page, /internal cost ceiling/);
+    assert.match(page, /no fixed included provider-cost allowance is approved/i);
+    assert.match(page, /no fixed Titan plan-level token or provider-spend cap/i);
+    assert.doesNotMatch(page, /A\$(?:20|50)(?![\d,.])|Included managed AI cost/);
+  }
 });
