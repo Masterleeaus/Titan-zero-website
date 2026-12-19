@@ -1342,11 +1342,92 @@
     return { profile: next, applied };
   }
 
+  // ---- Explicit transfer flows (#44) ----------------------------------------------------
+  // Each flow is a named contract: which source tool hands which assumption keys to which
+  // target tool. A transfer only starts from a validated import for the same service type,
+  // only carries the keys listed for that flow, and only runs when the user chooses it.
+  const AGEING_AND_COLLECT = [
+    'age_d0_30', 'age_d31_60', 'age_d61_90', 'age_d90',
+    'collect_d0_30', 'collect_d31_60', 'collect_d61_90', 'collect_d90',
+  ];
+  const TRANSFER_FLOWS = Object.freeze({
+    'job-cost-to-quote': Object.freeze({
+      label: 'Job cost to pricing and quote', from: 'job-cost-sheet', to: 'quote-builder',
+      keys: Object.freeze(['overhead', 'taxRate', 'discountPct', 'targetMarginPct']),
+    }),
+    'bookings-to-capacity': Object.freeze({
+      label: 'Bookings to capacity', from: 'booking-revenue', to: 'capacity-planner',
+      keys: Object.freeze(['duration', 'daysPerWeek', 'leaveDays', 'nonbillPct', 'travelMin', 'cancelPct']),
+    }),
+    'receivables-to-cash-flow': Object.freeze({
+      label: 'Receivables to cash flow', from: 'invoice-collection', to: 'cash-flow-forecast',
+      keys: Object.freeze(AGEING_AND_COLLECT),
+    }),
+    'leads-to-follow-up': Object.freeze({
+      label: 'Leads to follow-up', from: 'lead-conversion', to: 'customer-response',
+      keys: Object.freeze(['reachPct', 'commsPerEnquiry', 'contribPct', 'missed', 'convert']),
+    }),
+  });
+
+  // Plans one transfer from a validated import. Returns { ok:true, flow, applied, missing }
+  // with the exact values that would be applied, or { ok:false, errors }. Nothing is changed here.
+  function planTransfer(flowId, validated, targetVertical) {
+    const flow = Object.prototype.hasOwnProperty.call(TRANSFER_FLOWS, flowId) ? TRANSFER_FLOWS[flowId] : null;
+    if (!flow) return { ok: false, errors: [{ key: 'flow', message: 'Unknown transfer.' }] };
+    if (!validated || validated.ok !== true || !validated.value) {
+      return { ok: false, errors: [{ key: 'file', message: 'Only a checked file can be transferred.' }] };
+    }
+    if (validated.value.vertical !== targetVertical) {
+      return { ok: false, errors: [{ key: 'vertical', message: 'This file is for a different service type.' }] };
+    }
+    const safe = validateImport({
+      format: PORTABLE_FORMAT, formatVersion: PORTABLE_VERSION,
+      vertical: validated.value.vertical, assumptions: validated.value.assumptions,
+    }, [targetVertical]);
+    if (!safe.ok) return safe;
+    const source = safe.value.assumptions;
+    const applied = [];
+    const missing = [];
+    for (const key of flow.keys) {
+      if (Object.prototype.hasOwnProperty.call(source, key)) applied.push({ key, value: source[key] });
+      else missing.push(key);
+    }
+    return { ok: true, flow: flowId, label: flow.label, vertical: targetVertical, applied, missing };
+  }
+
+  // Applies a plan from planTransfer to the active service type only. Refuses anything not planned.
+  function applyTransfer(profile, plan) {
+    if (!profile || !Array.isArray(profile.verticals) || !plan || plan.ok !== true ||
+        plan.vertical !== profile.activeVertical || !profile.verticals.includes(plan.vertical) ||
+        !Object.prototype.hasOwnProperty.call(TRANSFER_FLOWS, plan.flow) || !Array.isArray(plan.applied)) {
+      throw new TypeError('Only a planned transfer for the active service type can be applied');
+    }
+    const flow = TRANSFER_FLOWS[plan.flow];
+    const values = {};
+    for (const item of plan.applied) {
+      if (!item || !flow.keys.includes(item.key) || Object.prototype.hasOwnProperty.call(values, item.key)) {
+        throw new TypeError('Transfer includes an invalid or duplicate assumption');
+      }
+      values[item.key] = item.value;
+    }
+    const checked = validateImport({
+      format: PORTABLE_FORMAT, formatVersion: PORTABLE_VERSION,
+      vertical: plan.vertical, assumptions: values,
+    }, profile.verticals);
+    if (!checked.ok) throw new TypeError('Transfer assumptions are invalid');
+    const current = (profile.assumptions && profile.assumptions[plan.vertical]) || {};
+    return {
+      profile: { ...profile, assumptions: { ...(profile.assumptions || {}), [plan.vertical]: { ...current, ...checked.value.assumptions } } },
+      applied: Object.entries(checked.value.assumptions).map(([key, value]) => ({ key, value })),
+    };
+  }
+
   return {
     PROFILE_KEY, LEGACY_PROFILE_KEY, PROFILE_VERSION, MAX_AMOUNT,
     PORTABLE_FORMAT, PORTABLE_VERSION, PORTABLE_MAX_CHARS, PORTABLE_MAX_KEYS, ASSUMPTION_KEY_LIST,
     RULES, validate, toCents, fromCents, formatMoney, formatNumber,
     calculators, formulas, validateLines, splitGstInclusive, migrateProfile,
     exportAssumptions, validateImport, applyImport,
+    TRANSFER_FLOWS, planTransfer, applyTransfer,
   };
 });
