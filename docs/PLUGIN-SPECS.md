@@ -1,5 +1,7 @@
 # Titan Zero plugin build specification
 
+> **SUPERSEDED HISTORICAL SPECIFICATION — 19 December 2026.** The nine-plugin model, per-plugin prices, dependency requirements, hosted Free allowance and legacy app catalogue below are retained only for historical context. Do not implement or publish them. The current five-plugin portfolio is defined by the [canonical suite specification](https://github.com/Masterleeaus/Titan-Zero/blob/main/docs/WORDPRESS_PLUGIN_SUITE.md) and the individual repositories. The website's /plugins/ page must reflect the current portfolio, not this historical material.
+
 Agent-facing specification for the nine plugins on /plugins/. Generated from the same data as the page, so the two always match. Edit the data, then regenerate.
 
 ## Global rules (apply to every plugin)
