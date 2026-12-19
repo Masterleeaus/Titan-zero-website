@@ -4,7 +4,7 @@
 // focus moved to the result after a submit, the print stylesheet, and a storage-quota fallback.
 // Needs puppeteer-core (not a repository dependency). CI installs it into a temporary folder:
 //   PUPPETEER_DIR=/path/with/node_modules CHROME_PATH=/usr/bin/google-chrome node scripts/tools-browser-smoke.mjs
-import { createReadStream, existsSync, readdirSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, resolve } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -35,6 +35,20 @@ const BASE = 'http://127.0.0.1:' + server.address().port;
 
 // Every published calculator copy (clean URLs), from the source list.
 const slugs = readdirSync(join(ROOT, 'pages')).filter((f) => /^tool-.*\.html$/.test(f)).map((f) => f.replace(/^tool-/, '').replace(/\.html$/, ''));
+// Expected directory content comes from the canonical site data, not from the rendered cards.
+const directorySource = readFileSync(join(ROOT, 'assets/site-data.js'), 'utf8').trim();
+const directoryPrefix = 'window.TITAN_SITE_CONTENT=';
+if (!directorySource.startsWith(directoryPrefix)) throw new Error('Invalid tools directory catalogue');
+const directoryCatalogue = JSON.parse(directorySource.slice(directoryPrefix.length).replace(/;$/, ''));
+const expectedDirectoryLinks = [
+  ...directoryCatalogue.calculators.map(({ route }) => route),
+  ...directoryCatalogue.externalTools.map(({ url }) => url),
+];
+if (!expectedDirectoryLinks.length || new Set(expectedDirectoryLinks).size !== expectedDirectoryLinks.length) {
+  throw new Error('Expected unique, nonempty tools directory links');
+}
+const expectedDirectoryCount = expectedDirectoryLinks.length;
+
 // The calculators that take input and show a result on submit.
 const submitForms = {
   'admin-cost': '[data-tool-form]', 'should-i-hire': '[data-tool-form]', 'break-even': '[data-tool-form]',
@@ -93,7 +107,7 @@ try {
     check('directory: no horizontal scroll @' + width, overflow <= 1, 'overflow ' + overflow + 'px');
     if (width === 390) {
       const total = await page.$$eval('article[data-tool]', (els) => els.length);
-      check('directory lists 27 tools', total === 27, String(total));
+      check('directory lists every catalogued tool', total === expectedDirectoryCount, total + ' of ' + expectedDirectoryCount);
       await page.type('#tool-search-input', 'quote');
       await page.waitForFunction(() => /match/.test(document.querySelector('[data-tool-status]').textContent), { timeout: 3000 }).catch(() => {});
       const shown = await page.$$eval('article[data-tool]', (els) => els.filter((el) => !el.hidden).length);
@@ -110,9 +124,11 @@ try {
     await page.setViewport({ width: 390, height: 844 });
     await page.goto(BASE + '/tools/', { waitUntil: 'load' });
     const listed = await page.$$eval('article[data-tool]', (els) => els.filter((el) => !el.hidden).length);
-    const links = await page.$$eval('article[data-tool] a[href^="/tools/"]', (els) => new Set(els.map((el) => el.getAttribute('href'))).size);
-    check('without JavaScript all 27 tools are listed', listed === 27, String(listed));
-    check('without JavaScript each Titan calculator has a link', links >= 19, String(links));
+    const links = await page.$$eval('article[data-tool]:not([hidden]) a[href]', (els) => els.map((el) => el.getAttribute('href')));
+    const linked = new Set(links);
+    const missing = expectedDirectoryLinks.filter((link) => !linked.has(link));
+    check('without JavaScript all catalogued tools are listed', listed === expectedDirectoryCount, listed + ' of ' + expectedDirectoryCount);
+    check('without JavaScript each catalogued tool has its expected link', missing.length === 0, missing.join(', '));
     await page.close();
   }
 
