@@ -1,6 +1,8 @@
 # Titan Zero — public product and commercial specification
 
-18 December 2026 · [Master roadmap #615](https://github.com/Masterleeaus/Titan-Zero/issues/615) · [Website #182](https://github.com/Masterleeaus/Titan-zero-website/issues/182)
+19 December 2026 · [Master roadmap #615](https://github.com/Masterleeaus/Titan-Zero/issues/615) · [Website #182](https://github.com/Masterleeaus/Titan-zero-website/issues/182)
+
+> The nine-plugin model, legacy per-plugin prices and hosted Free allowance are superseded and must not be implemented or published. The website's /plugins/ page follows the [canonical five-plugin portfolio](https://github.com/Masterleeaus/Titan-Zero/blob/main/docs/WORDPRESS_PLUGIN_SUITE.md) and individual repositories. This specification does not activate checkout or authorize publication.
 
 **Titan Zero — from the first enquiry to the final payment.** One native conversational service-business platform at https://titanzero.pro; https://titanzero.io is the public marketing, pricing, resources and support website. Cleaning and related service industries first. No separate At.Work, Solo, Go, Hub, Command, Pro or Central/Logto products, logins or subscriptions. Business, Field and Customer are role profiles of one adaptive app. Direct customers do not need WordPress.
 
