@@ -42,3 +42,8 @@
 .assumptions-tools{display:grid;gap:12px;margin-top:24px}.assumptions-tools input[type=file]{max-width:100%}
 /* Calculator layout (#108): wide planner tables scroll inside their own column instead of running under the result column. */
 .tool-fields>*{min-width:0}.table-scroller{width:100%;min-width:0}
+
+/* Give the wide planner sheets a full row without changing table semantics. */
+[data-planner="cash-flow-forecast"] .tool-workspace,[data-planner="staff-utilisation"] .tool-workspace{grid-template-columns:minmax(0,1fr)}
+[data-planner="cash-flow-forecast"] .tool-result,[data-planner="staff-utilisation"] .tool-result{position:static}
+[data-planner="cash-flow-forecast"] .tool-fields>fieldset,[data-planner="cash-flow-forecast"] .tool-fields>.table-scroller,[data-planner="staff-utilisation"] .tool-fields>fieldset,[data-planner="staff-utilisation"] .tool-fields>.table-scroller{grid-column:1/-1}
