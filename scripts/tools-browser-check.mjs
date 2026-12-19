@@ -22,8 +22,6 @@ const { chromium } = playwrightDir
 // Known layout defects (#108 follow-up). The overlaps are still listed in the report, but do not fail the run
 // until they are fixed. Remove an entry when its page passes.
 const KNOWN_LAYOUT = new Map([
-  ['/tools/cash-flow-forecast/', 'planner table runs under the result column at desktop width'],
-  ['/tools/staff-utilisation/', 'planner table runs under the result column at desktop width'],
 ]);
 const REPORT = process.env.TOOLS_BROWSER_REPORT || join(tmpdir(), 'tools-browser-report.json');
 const WIDTHS = [{ name: 'phone', width: 375, height: 812 }, { name: 'desktop', width: 1280, height: 900 }];
