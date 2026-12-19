@@ -42,3 +42,9 @@
 .assumptions-tools{display:grid;gap:12px;margin-top:24px}.assumptions-tools input[type=file]{max-width:100%}
 /* Calculator layout (#108): wide planner tables scroll inside their own column instead of running under the result column. */
 .tool-fields>*{min-width:0}.table-scroller{width:100%;min-width:0}
+
+/* Keep all shared header links visible when the desktop navigation needs a second row. */
+@media (min-width:1121px) {
+  .site-header .site-navigation { min-width: 0; flex-wrap: wrap; justify-content: flex-end; gap: 0 clamp(10px, 1.2vw, 22px); }
+  .site-header .nav-link { white-space: nowrap; }
+}
