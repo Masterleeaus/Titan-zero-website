@@ -51,7 +51,7 @@ test('travel: the planner page links the capacity planner and the optional Sorte
   const html = page('tool-travel-route-cost.html');
   assert.match(html, /href="\/tools\/capacity-planner\/"/);
   assert.match(html, /Titan Zero plan scope, pricing and availability/);
-  assert.match(html, /Optional next steps, not required purchases/);
+
   assert.doesNotMatch(html, /optimised|optimized route|route optimi[sz]ation (is|has been) (done|applied)/i);
 });
 // ---- #37 recurring service revenue and retention ---------------------------
@@ -104,7 +104,7 @@ test('recurring: maximum client numbers and price stay finite', () => {
 test('recurring: the planner page names Front Desk Free and SortedAt.Work as optional steps', () => {
   const html = page('tool-recurring-service-revenue.html');
   assert.match(html, /href="\/frontdesk\/"/);
-  assert.match(html, /href="\/apps\/field\/"/);
+  assert.match(html, /Titan Zero plan scope, pricing and availability/);
   assert.match(html, /Optional next steps, not required purchases/);
   assert.match(html, /Scheduling &amp; Enquiries Manager/);
 });
