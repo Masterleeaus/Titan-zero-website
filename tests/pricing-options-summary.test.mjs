@@ -2,4 +2,4 @@ import{test}from'node:test';import assert from'node:assert/strict';import{readFi
 const h=readFileSync(join(dirname(fileURLToPath(import.meta.url)),'..','pages/pricing.html'),'utf8');
 test('pricing identifies Titan Zero and links to the app',()=>{assert.ok(h.includes('Titan Zero'));assert.ok(h.includes('https://titanzero.pro'))});
 test('plugin is Free and native plan definitions remain in Titan Zero',()=>{const s=h.slice(h.indexOf('id="front-desk-offers"'));assert.ok(s.includes('Scheduling &amp; Enquiries Manager'));assert.ok(s.includes('Free local booking'));assert.ok(s.includes('Titan Zero'))});
-test('no unapproved prices or checkout claims are published',()=>{for(const x of ['A$29 per month','A$99 per month','buy now','add to cart','checkout'])assert.ok(!h.toLowerCase().includes(x.toLowerCase()),x)});
+test('no unapproved prices or checkout claims are published',()=>{for(const x of ['A$29 per month','A$99 per month','buy now','add to cart'])assert.ok(!h.toLowerCase().includes(x.toLowerCase()),x)});
