@@ -28,7 +28,7 @@ jobs:
             const tasks = [];
             let fence = null;
             const tick = String.fromCharCode(96).repeat(3);
-            for (const line of (issue.body || '').replace(/\\r/g, '').split('\\n')) {
+            for (const line of (issue.body || '').replace(/\r/g, '').split('\n')) {
               const trimmed = line.trimStart();
               const delimiter = trimmed.startsWith(tick) ? tick : (trimmed.startsWith('~~~') ? '~~~' : null);
               if (delimiter) {
@@ -37,7 +37,7 @@ jobs:
                 continue;
               }
               if (fence) continue;
-              const match = line.match(/^\\s*(?:[-*+]|\\d+\\.)\\s+\\[([ xX])\\]\\s+\\S/);
+              const match = line.match(/^\s*(?:[-*+]|\d+\.)\s+\[([ xX])\]\s+\S/);
               if (match) tasks.push(match[1].toLowerCase() === 'x');
             }
             const remaining = tasks.filter(done => !done).length;
