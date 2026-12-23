@@ -66,15 +66,8 @@ jobs:
             async function inspect(issue) {
               if (!issue || issue.pull_request) return;
               const checks = checklist(issue.body);
-              if (issue.state === 'closed') {
-                if (checks.length === 0 || checks.some(v => !v)) {
-                  await github.rest.issues.update({owner,repo,issue_number:issue.number,state:'open',state_reason:'reopened'});
-                  await github.rest.issues.createComment({owner,repo,issue_number:issue.number,
-                    body:'Issue reopened by the checklist policy: closing requires an actionable task checklist with **every item checked**. Complete and verify the outstanding work before closing.'});
-                  core.notice('Reopened issue #' + issue.number + ': unchecked or missing tasks');
-                }
-                return;
-              }
+              // Closed issues are historical records. Never reopen them from this checklist policy.
+              if (issue.state === 'closed') return;
               if (checks.length) return;
               const additions = deriveTasks(issue).map(t => '- [ ] ' + t).join('\n');
               const body = (issue.body || '').trimEnd() + '\n\n## Implementation checklist\n\n' +
