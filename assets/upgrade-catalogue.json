@@ -9,46 +9,21 @@
     "note": "Independent local WordPress plugin. Bookings, enquiries, customers, portal, FAQ and deterministic Smart Tasks work without a Titan account or hosted processing."
   },
   "bands": {},
-  "upgrades": [
+  "upgrades": [],
+  "platformPlans": [
     {
       "id": "assistant",
       "name": "Titan Zero Assistant",
-      "product": "Paid Titan Zero plan",
-      "status": "Plan definition; verify current live availability in Titan Zero",
-      "includes": [
-        "Reactive guidance and drafts",
-        "Hosted chatbot and optional PWA",
-        "Cited cleaning and business knowledge",
-        "Native estimates, quotes, jobs, invoices and payment workflows"
-      ],
-      "controls": [
-        "User-confirmed actions through authorised tools",
-        "Owner-set monthly business AI budget and per-request domain/field limits",
-        "Managed AI by default or optional discounted BYOK",
-        "Customer-funded communications; phone, voice and missed-call automation are excluded from the plugin-origin offer"
-      ],
       "route": "/frontdesk/#assistant",
-      "priceMonthly": null,
-      "priceLabel": "Current pricing, availability and purchase terms are confirmed in Titan Zero."
+      "status": "Plan definition; verify current live availability in Titan Zero",
+      "price": "Not published on the website; verify current commercial terms in Titan Zero."
     },
     {
       "id": "team",
       "name": "Titan Zero Team",
-      "product": "Paid Titan Zero plan",
-      "status": "Plan definition; verify current live availability in Titan Zero",
-      "includes": [
-        "Everything in Assistant",
-        "Governed proactive Sales, Operations and Finance workforce",
-        "Approvals, pause/stop controls and action receipts"
-      ],
-      "controls": [
-        "Owner-set monthly business AI budget and per-request domain/field limits",
-        "Managed AI by default or optional discounted BYOK",
-        "Customer-funded communications; phone, voice and missed-call automation are excluded from the plugin-origin offer"
-      ],
       "route": "/frontdesk/#team",
-      "priceMonthly": null,
-      "priceLabel": "Current pricing, availability and purchase terms are confirmed in Titan Zero."
+      "status": "Plan definition; verify current live availability in Titan Zero",
+      "price": "Not published on the website; verify current commercial terms in Titan Zero."
     }
   ]
 }
