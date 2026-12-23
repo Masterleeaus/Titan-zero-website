@@ -8,12 +8,12 @@ const read = (rel) => readFileSync(new URL(rel, root), 'utf8');
 const page = read('pages/tools.html');
 
 const hrefs = (html) => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
-const toolCards = [...page.matchAll(/<article class="hub-tool-card tool-entry" id="tool-([\\w-]+)" data-tool /g)].map((m) => m[1]);
+const toolCards = [...page.matchAll(/<article class="hub-tool-card tool-entry" id="tool-([\w-]+)" data-tool /g)].map((m) => m[1]);
 
 test('directory lists 26 public calculators across six useful groups', () => {
   assert.equal(toolCards.length, 26);
   assert.equal(new Set(toolCards).size, 26);
-  const groups = [...page.matchAll(/data-tool-section aria-labelledby="[^"]+"><div class="tools-intro"><div><h2 id="[^"]+">([^<]+)<\\/h2>/g)].map((m) => m[1]);
+  const groups = [...page.matchAll(/data-tool-section aria-labelledby="[^"]+"><div class="tools-intro"><div><h2 id="[^"]+">([^<]+)<\/h2>/g)].map((m) => m[1]);
   assert.deepEqual(groups, ['Sales &amp; Customers', 'Pricing &amp; Profit', 'Capacity &amp; Scheduling', 'Staff &amp; Training', 'Cash Flow', 'Operations &amp; Planning']);
 });
 
@@ -21,15 +21,15 @@ test('every internal link resolves to a file in the repository', () => {
   for (const href of new Set(hrefs(page))) {
     if (!href.startsWith('/')) continue;
     const path = href.split(/[?#]/)[0];
-    const file = path.endsWith('/') ? `${path}index.html` : path;
-    assert.ok(existsSync(new URL('.' + file, root)), `missing target for ${href}`);
+    const file = path.endsWith('/') ? path + 'index.html' : path;
+    assert.ok(existsSync(new URL('.' + file, root)), 'missing target for ' + href);
   }
 });
 
 test('related tool links point to tools in the directory', () => {
-  const cards = new Set(toolCards.map((id) => `/tools/${id}/`));
-  for (const m of page.matchAll(/<p class="tool-next">([\\s\\S]*?)<\\/p>/g)) {
-    for (const link of hrefs(m[1])) assert.ok(cards.has(link), `next link ${link} is not a directory tool`);
+  const cards = new Set(toolCards.map((id) => '/tools/' + id + '/'));
+  for (const m of page.matchAll(/<p class="tool-next">([\s\S]*?)<\/p>/g)) {
+    for (const link of hrefs(m[1])) assert.ok(cards.has(link), 'next link ' + link + ' is not a directory tool');
   }
 });
 
