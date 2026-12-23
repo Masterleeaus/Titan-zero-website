@@ -26,7 +26,10 @@
         "Owner-set monthly business AI budget and per-request domain/field limits",
         "Managed AI by default or optional discounted BYOK",
         "Customer-funded communications; phone, voice and missed-call automation are excluded from the plugin-origin offer"
-      ]
+      ],
+      "route": "/frontdesk/#assistant",
+      "priceMonthly": null,
+      "priceLabel": "Current pricing, availability and purchase terms are confirmed in Titan Zero."
     },
     {
       "id": "team",
@@ -42,7 +45,10 @@
         "Owner-set monthly business AI budget and per-request domain/field limits",
         "Managed AI by default or optional discounted BYOK",
         "Customer-funded communications; phone, voice and missed-call automation are excluded from the plugin-origin offer"
-      ]
+      ],
+      "route": "/frontdesk/#team",
+      "priceMonthly": null,
+      "priceLabel": "Current pricing, availability and purchase terms are confirmed in Titan Zero."
     }
   ]
 }
