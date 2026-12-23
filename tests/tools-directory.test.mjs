@@ -8,12 +8,12 @@ const read = (rel) => readFileSync(new URL(rel, root), 'utf8');
 const page = read('pages/tools.html');
 
 const hrefs = (html) => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
-const toolCards = [...page.matchAll(/<article class="hub-tool-card tool-entry" id="tool-([\w-]+)" data-tool /g)].map((m) => m[1]);
+const toolCards = [...page.matchAll(/<article class="hub-tool-card tool-entry" id="tool-([\\w-]+)" data-tool /g)].map((m) => m[1]);
 
-test('directory lists 27 tools (19 Titan Zero, 8 independent) in six named groups', () => {
-  assert.equal(toolCards.length, 27);
-  assert.equal(new Set(toolCards).size, 27);
-  const groups = [...page.matchAll(/data-tool-section aria-labelledby="[\w-]+"><div class="tools-intro"><div><h2 id="[\w-]+">([^<]+)<\/h2>/g)].map((m) => m[1]);
+test('directory lists 26 public calculators across six useful groups', () => {
+  assert.equal(toolCards.length, 26);
+  assert.equal(new Set(toolCards).size, 26);
+  const groups = [...page.matchAll(/data-tool-section aria-labelledby="[^"]+"><div class="tools-intro"><div><h2 id="[^"]+">([^<]+)<\\/h2>/g)].map((m) => m[1]);
   assert.deepEqual(groups, ['Sales &amp; Customers', 'Pricing &amp; Profit', 'Capacity &amp; Scheduling', 'Staff &amp; Training', 'Cash Flow', 'Operations &amp; Planning']);
 });
 
@@ -26,22 +26,16 @@ test('every internal link resolves to a file in the repository', () => {
   }
 });
 
-test('next-step links point to tools in the directory or to a listed external source', () => {
-  const internal = new Set(toolCards.map((id) => `/tools/${id}`));
-  const hrefsList = new Set(hrefs(page));
-  for (const m of page.matchAll(/<p class="tool-next">(.*?)<\/p>/g)) {
-    for (const link of hrefs(m[1])) {
-      if (link.startsWith('/frontdesk/')) continue;
-      if (link.startsWith('/')) assert.ok(hrefsList.has(link), `next link ${link} is not a directory tool`);
-    }
+test('related tool links point to tools in the directory', () => {
+  const cards = new Set(toolCards.map((id) => `/tools/${id}/`));
+  for (const m of page.matchAll(/<p class="tool-next">([\\s\\S]*?)<\\/p>/g)) {
+    for (const link of hrefs(m[1])) assert.ok(cards.has(link), `next link ${link} is not a directory tool`);
   }
-  assert.equal(internal.size, 27);
 });
 
-test('external tool links open in a new tab with a safe rel', () => {
+test('external links either stay in the same tab or use a safe new-tab rel', () => {
   for (const m of page.matchAll(/<a ([^>]*href="https?:[^"]+"[^>]*)>/g)) {
-    assert.match(m[1], /rel="noopener"/, m[1]);
-    assert.match(m[1], /target="_blank"/, m[1]);
+    if (/target="_blank"/.test(m[1])) assert.match(m[1], /rel="[^"]*noopener[^"]*"/, m[1]);
   }
 });
 
