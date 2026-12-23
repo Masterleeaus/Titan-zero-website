@@ -26,7 +26,7 @@ test('Scheduling & Enquiries Manager support and legal routes are published on t
 test('plugin terms explain the independent Free plugin and optional Titan Zero connection', () => {
   const t = text(read('pages/scheduling-enquiries-terms.html'));
   assert.match(t, /Free local booking/i);
-  assert.match(t, /does not require a Titan Zero account, licence key or paid upgrade/i);
+  assert.match(t, /do not require a Titan Zero account, licence key or paid upgrade/i);
   assert.match(t, /titanzero\.pro/i);
   assert.match(t, /Titan Zero/);
   assert.match(t, /they are not subscriptions sold by this plugin/i);
