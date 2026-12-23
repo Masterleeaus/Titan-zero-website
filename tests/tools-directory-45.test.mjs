@@ -35,36 +35,36 @@ test('every related tool is another calculator in the directory (two each, no se
 test('each calculator card links to exactly the related tools listed in site data', () => {
   for (const calc of calcs) {
     const card = cardFor(calc.slug);
-    const next = card?.match(/<p class="tool-next">([\\s\\S]*?)<\\/p>/);
+    const next = card?.match(/<p class="tool-next">([\s\S]*?)<\/p>/);
     assert.ok(next, 'no next-step line on ' + calc.slug);
-    const shown = [...next[1].matchAll(/href="\\/tools\\/([\\w-]+)\\/"/g)].map((m) => m[1]);
+    const shown = [...next[1].matchAll(/href="\/tools\/([\w-]+)\/"/g)].map((m) => m[1]);
     assert.deepEqual(shown, calc.related, calc.slug);
   }
 });
 
 test('product links are the independent plugin and one native application', () => {
-  const block = page.match(/<section class="tool-upgrades">([\\s\\S]*?)<\\/section>/);
+  const block = page.match(/<section class="tool-upgrades">([\s\S]*?)<\/section>/);
   assert.ok(block, 'product link block missing');
-  assert.match(block[1], /href="\\/frontdesk\\/"/);
-  assert.match(block[1], /href="https:\\/\\/titanzero\\.pro"/);
-  assert.doesNotMatch(block[1], /\\/apps\\/|A\\$\\d+ per month|Front Desk Pro|Supercharged/);
+  assert.match(block[1], /href="\/frontdesk\/"/);
+  assert.match(block[1], /href="https:\/\/titanzero\.pro"/);
+  assert.doesNotMatch(block[1], /\/apps\/|A\$\d+ per month|Front Desk Pro|Supercharged/);
   assert.ok(existsSync(new URL('../frontdesk/index.html', import.meta.url)));
 });
 
 test('public calculator directory makes no unverified plan price claims', () => {
-  assert.doesNotMatch(page, /A\\$\\d+ per month/);
+  assert.doesNotMatch(page, /A\$\d+ per month/);
   assert.doesNotMatch(page, /separate app upgrade|seven SaaS upgrade/i);
 });
 
 test('copy avoids pressure and urgency wording', () => {
-  const pressure = /limited time|act now|hurry|last chance|only \\d+ left|countdown|don.t miss|urgent|today only|expires|lose out|fear of missing/i;
-  const copy = page.replace(/<script[\\s\\S]*?<\\/script>/g, '');
+  const pressure = /limited time|act now|hurry|last chance|only \d+ left|countdown|don.t miss|urgent|today only|expires|lose out|fear of missing/i;
+  const copy = page.replace(/<script[\s\S]*?<\/script>/g, '');
   assert.doesNotMatch(copy, pressure);
 });
 
 test('category navigation points at real section ids, and every section has a tool', () => {
-  const nav = [...page.matchAll(/<nav class="tool-category-nav"[\\s\\S]*?<\\/nav>/g)][0]?.[0] || '';
-  for (const [, id] of nav.matchAll(/href="#([\\w-]+)"/g)) {
+  const nav = [...page.matchAll(/<nav class="tool-category-nav"[\s\S]*?<\/nav>/g)][0]?.[0] || '';
+  for (const [, id] of nav.matchAll(/href="#([\w-]+)"/g)) {
     assert.ok(page.includes('id="' + id + '"'), 'anchor target missing: ' + id);
     const section = page.match(new RegExp('<section class="tool-directory-section"[^>]*aria-labelledby="' + id + '"[\\s\\S]*?</section>'));
     assert.ok(section && /data-tool /.test(section[0]), 'empty section for ' + id);
@@ -72,7 +72,7 @@ test('category navigation points at real section ids, and every section has a to
 });
 
 test('the search field has a visible label and the form is a search landmark', () => {
-  assert.match(page, /<label for="tool-search-input">Search tools by keyword<\\/label>/);
+  assert.match(page, /<label for="tool-search-input">Search tools by keyword<\/label>/);
   assert.match(page, /<input id="tool-search-input" type="search"/);
   assert.match(page, /<form class="tool-search" role="search"/);
 });
