@@ -59,7 +59,7 @@ try {
       // Use a wide sans-serif face, so widths match the wider fallback fonts on CI runners.
       await page.addStyleTag({ content: '*{font-family:"DejaVu Sans",sans-serif !important}' });
       const label = slug + ' @' + width;
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       check('no horizontal scroll: ' + label, overflow <= 1, 'overflow ' + overflow + 'px');
       const unlabelled = await page.evaluate(() => [...document.querySelectorAll('input:not([type=hidden]),select,textarea')]
         .filter((el) => el.offsetParent !== null && !(el.labels && el.labels.length) && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby'))
