@@ -37,7 +37,7 @@ test('privacy copy uses titanzero.pro and does not describe separate hosted AI a
   const t = text(read('pages/privacy.html'));
   assert.match(t, /titanzero\.io/);
   assert.match(t, /titanzero\.pro/);
-  assert.match(t, /Scheduling & Enquiries Manager Free local booking/i);
+  assert.match(t, /Scheduling &amp; Enquiries Manager Free local booking/i);
   assert.match(t, /AI Assistant|Assistant/);
   assert.doesNotMatch(t, /superchargedat\.work|paid AI Assistant|AI Agent Team subscription/i);
 });
