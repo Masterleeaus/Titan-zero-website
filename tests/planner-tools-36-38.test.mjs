@@ -101,12 +101,11 @@ test('recurring: maximum client numbers and price stay finite', () => {
   assert.ok(Number.isFinite(r.headline.v));
 });
 
-test('recurring: the planner page names Front Desk Free and SortedAt.Work as optional steps', () => {
+test('recurring planner page uses current Titan Zero product copy', () => {
   const html = page('tool-recurring-service-revenue.html');
-  assert.match(html, /href="\/frontdesk\/"/);
-  assert.match(html, /Titan Zero plan scope, pricing and availability/);
-  assert.match(html, /Optional next steps, not required purchases/);
   assert.match(html, /Scheduling &amp; Enquiries Manager/);
+  assert.match(html, /Titan Zero plan scope, pricing and availability/);
+  assert.doesNotMatch(html, /SortedAt\\.Work|Front Desk Free|\\/apps\\/field\\/|Optional next steps, not required purchases/);
 });
 
 // ---- #38 thirteen-week cash flow forecast ----------------------------------
@@ -166,12 +165,12 @@ test('cash flow: the sensitivity case reports its own lowest point and gap', () 
   assert.equal(summary(sens, 'Negative cash gap (sensitivity case)').v, 30);
 });
 
-test('cash flow: the planner page links invoice collection, break-even and SortedAt.Work, and says it is not advice', () => {
+test('cash flow planner links related calculators and avoids retired app claims', () => {
   const html = page('tool-cash-flow-forecast.html');
-  assert.match(html, /href="\/tools\/invoice-collection\/"/);
-  assert.match(html, /href="\/tools\/break-even\/"/);
-  assert.match(html, /href="\/apps\/field\/"/);
+  assert.match(html, /href="\\/tools\\/invoice-collection\\/"/);
+  assert.match(html, /href="\\/tools\\/break-even\\/"/);
   assert.match(html, /not a financial forecast or advice|not financial advice/i);
+  assert.doesNotMatch(html, /SortedAt\\.Work|\\/apps\\/field\\//);
 });
 
 test('cash flow: the shared planner UI offers a local text save and print, with no upload path', () => {
