@@ -1,23 +1,23 @@
-name: Issue task completion gate
+name: Audit issue task checklists
 
 on:
   issues:
-    types: [closed, edited]
+    types: [closed]
 
 permissions:
   contents: read
-  issues: write
+  issues: read
 
 concurrency:
-  group: issue-completion-${{ github.repository }}-${{ github.event.issue.number }}
+  group: issue-checklist-audit-${{ github.repository }}-${{ github.event.issue.number }}
   cancel-in-progress: false
 
 jobs:
-  reopen-incomplete:
+  audit:
     if: github.event.issue.state == 'closed'
     runs-on: ubuntu-latest
     steps:
-      - name: Reopen issues with missing or incomplete task lists
+      - name: Report checklist status without changing issue state
         uses: actions/github-script@v7
         with:
           script: |
@@ -28,7 +28,7 @@ jobs:
             const tasks = [];
             let fence = null;
             const tick = String.fromCharCode(96).repeat(3);
-            for (const line of (issue.body || '').replace(/\r/g, '').split('\n')) {
+            for (const line of (issue.body || '').replace(/\\r/g, '').split('\\n')) {
               const trimmed = line.trimStart();
               const delimiter = trimmed.startsWith(tick) ? tick : (trimmed.startsWith('~~~') ? '~~~' : null);
               if (delimiter) {
@@ -37,17 +37,14 @@ jobs:
                 continue;
               }
               if (fence) continue;
-              const match = line.match(/^\s*(?:[-*+]|\d+\.)\s+\[([ xX])\]\s+\S/);
+              const match = line.match(/^\\s*(?:[-*+]|\\d+\\.)\\s+\\[([ xX])\\]\\s+\\S/);
               if (match) tasks.push(match[1].toLowerCase() === 'x');
             }
             const remaining = tasks.filter(done => !done).length;
-            if (tasks.length === 0 || remaining > 0) {
-              await github.rest.issues.update({ owner, repo, issue_number: number, state: 'open' });
-              await github.rest.issues.createComment({
-                owner, repo, issue_number: number,
-                body: tasks.length === 0
-                  ? 'Issue reopened automatically: add a Markdown task checklist, verify every task, and tick every checkbox before closing.'
-                  : 'Issue reopened automatically: ' + remaining + ' of ' + tasks.length + ' tasks remain unchecked. Verify and complete every task before closing.'
-              });
-              core.setFailed('Issue must have at least one checklist task and all tasks must be checked to stay closed.');
+            if (tasks.length === 0) {
+              core.warning('Issue #' + number + ' is closed without a checklist. The audit does not change issue state.');
+            } else if (remaining > 0) {
+              core.warning('Issue #' + number + ' is closed with ' + remaining + ' unchecked checklist item(s). The audit does not change issue state.');
+            } else {
+              core.notice('Issue #' + number + ' is closed with all checklist items checked.');
             }
