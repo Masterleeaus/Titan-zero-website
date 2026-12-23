@@ -1,13 +1,48 @@
 {
-  "version": "2026-12-14",
-  "source": "Architecture decision 2026-12-14: Supercharged is the only Titan Zero business application. Front Desk is the optional WordPress plugin and independent Free local booking channel. AI capabilities are platform capabilities, not separately priced Front Desk upgrades. Do not publish unapproved platform pricing.",
+  "version": "2026-12-23",
+  "source": "Canonical product alignment: Titan Zero is the business application at https://titanzero.pro. Scheduling & Enquiries Manager is the independent, local-first WordPress plugin on https://titanzero.io. Free has no Titan-hosted AI usage. Assistant and Team are paid Titan Zero plans; pricing and checkout are not published here until the live commercial terms are verified.",
   "plugin": {
-    "id": "frontdesk-free",
-    "name": "Front Desk",
+    "id": "scheduling-enquiries-manager-free",
+    "name": "Scheduling & Enquiries Manager",
     "route": "/frontdesk/",
     "price": "Free",
-    "note": "One WordPress plugin and distribution channel. Free local booking works independently; optional connected features use Supercharged."
+    "note": "Independent local WordPress plugin. Bookings, enquiries, customers, portal, FAQ and deterministic Smart Tasks work without a Titan account or hosted processing."
   },
   "bands": {},
-  "upgrades": []
+  "upgrades": [
+    {
+      "id": "assistant",
+      "name": "Titan Zero Assistant",
+      "product": "Paid Titan Zero plan",
+      "status": "Plan definition; verify current live availability in Titan Zero",
+      "includes": [
+        "Reactive guidance and drafts",
+        "Hosted chatbot and optional PWA",
+        "Cited cleaning and business knowledge",
+        "Native estimates, quotes, jobs, invoices and payment workflows"
+      ],
+      "controls": [
+        "User-confirmed actions through authorised tools",
+        "Owner-set monthly business AI budget and per-request domain/field limits",
+        "Managed AI by default or optional discounted BYOK",
+        "Customer-funded communications; phone, voice and missed-call automation are excluded from the plugin-origin offer"
+      ]
+    },
+    {
+      "id": "team",
+      "name": "Titan Zero Team",
+      "product": "Paid Titan Zero plan",
+      "status": "Plan definition; verify current live availability in Titan Zero",
+      "includes": [
+        "Everything in Assistant",
+        "Governed proactive Sales, Operations and Finance workforce",
+        "Approvals, pause/stop controls and action receipts"
+      ],
+      "controls": [
+        "Owner-set monthly business AI budget and per-request domain/field limits",
+        "Managed AI by default or optional discounted BYOK",
+        "Customer-funded communications; phone, voice and missed-call automation are excluded from the plugin-origin offer"
+      ]
+    }
+  ]
 }

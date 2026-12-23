@@ -1,65 +1,69 @@
 {
-  "version": "2026-11-18",
-  "source": "Central Front Desk copy for vertical sections and FAQs (issue #8). Built into pages/frontdesk.html by scripts/build-frontdesk-verticals.mjs. Feature status comes from docs/FRONTDESK-SUPPORT-STATUS.md and assets/upgrade-catalogue.json. Free-plugin feature claims still need checking against the released plugin build.",
+  "version": "2026-12-23",
+  "source": "Canonical Scheduling & Enquiries Manager copy. Free features and connected paid-plan boundaries are checked against the Scheduling & Enquiries Manager and Titan Zero repositories.",
   "verticals": [
     {
       "id": "cleaning",
       "label": "Cleaning",
-      "text": "The booking form, calendars and customer records work on the free plugin. When the Supercharged AI Assistant is released and enabled, it may answer questions about your services and draft quotes for you to review."
+      "text": "Use local booking forms, calendars, customer records and deterministic Smart Tasks to organise cleaning enquiries and appointments. Paid Titan Zero plans can add hosted assistance and native business workflows when enabled."
     },
     {
       "id": "trades",
       "label": "Trades",
-      "text": "Set working hours and staff capacity for callouts on the free plugin. When Supercharged Agent Teams are released and enabled, they may collect job details for quote intake, and you approve every quote before it goes out."
+      "text": "Set services, working hours and staff or resource capacity, then manage callout enquiries and bookings locally. Paid Titan Zero plans add connected workflows when available and authorised."
     },
     {
       "id": "handyman",
       "label": "Handyman and property maintenance",
-      "text": "Bookings, reminders and customer notes work on the free plugin. When the Supercharged AI Assistant is released and enabled, it may guide a customer to a booking time within your rules."
+      "text": "Keep bookings, reminders, customer details and service information on your WordPress site. Optional paid Titan Zero workflows use an approved site and company connection."
     },
     {
       "id": "gardening",
       "label": "Gardening and landscaping",
-      "text": "A service catalogue and calendar rules for each staff member or crew work on the free plugin. When the Supercharged AI Assistant is released and enabled, it may answer enquiries using the service information you enter."
+      "text": "Manage services, calendars, staff capacity and customer enquiries locally. Connected AI and business workflows are provided by Titan Zero paid plans, subject to release and entitlement."
     },
     {
       "id": "beauty",
       "label": "Beauty and personal services",
-      "text": "Appointments, reminders and a client portal where customers view, change or cancel bookings work on the free plugin. When Supercharged Agent Teams are released and enabled, they may send follow-ups only to clients who have agreed to them."
+      "text": "Use local appointments, reminders and a customer portal for booking changes. The plugin remains usable without a Titan Zero account."
     },
     {
       "id": "mobile",
       "label": "Mobile services",
-      "text": "Local customer records, including addresses and notes, work on the free plugin. When the Agent Team is available, its bookings follow the same calendar and capacity rules you set."
+      "text": "Keep local customer records, service details and bookings in WordPress. Connected workflows require an explicit Titan Zero site and company connection."
     }
   ],
   "approvals": [
-    "Front Desk Free local booking keeps working whether or not the site is connected to Supercharged.",
-    "Optional connected features remain off until an administrator connects Front Desk to Supercharged and grants the relevant consent. The connected integration is not yet live.",
-    "Planned: future Supercharged Agent Teams workflows will require explicit approval before sending quotes.",
-    "Planned: future Supercharged Assistant and Agent Teams workflows may propose booking times within configured rules; a human approval is required before confirmation.",
-    "Planned: follow-up messages go only to customers who have agreed to receive them."
+    "Free local bookings, enquiries, customer records, approved FAQ rules and deterministic Smart Tasks work without Titan-hosted processing.",
+    "Assistant and Team are paid Titan Zero plans, not separate paid plugin editions or separate WordPress plugins.",
+    "Hosted processing is optional and requires an authorised connection, current entitlement, consent and applicable company budget controls.",
+    "Assistant actions that affect a customer or business record require a separate confirmed user action; Team work is governed by approvals, pause/stop controls and receipts.",
+    "Customer-funded communications use the customer's provider account. The plugin-origin offer excludes phone, voice and missed-call automation."
   ],
   "faqs": [
     {
       "question": "Who owns the booking and customer data?",
-      "answer": "You do. Booking, customer and reporting data is stored in your WordPress database. Titan Zero does not receive that data unless you connect Front Desk to Supercharged and explicitly enable a connected feature."
+      "answer": "Bookings and customer information are stored in your WordPress database. Titan Zero receives only the information required for a connected feature that an administrator has enabled and authorised."
     },
     {
       "question": "Can I export my data?",
-      "answer": "Yes. The plugin registers with the WordPress Export Personal Data tool, which covers booking records and staff contacts. Because everything is in your own WordPress database, your usual backup tools also keep a full copy."
+      "answer": "Scheduling & Enquiries Manager supports WordPress personal-data export for supported records. Your site backup also includes its WordPress data. Review the plugin's privacy documentation for the exact records and retention settings."
     },
     {
-      "question": "What happens to hosted AI if I stop paying for it?",
-      "answer": "Front Desk Free local booking keeps working. If your Supercharged account or entitlement ends, connected features stop according to the current plan; local WordPress booking data remains in your database."
+      "question": "What is included in Free?",
+      "answer": "Local bookings and calendars, enquiries, customer and service records, the booking portal, approved FAQ rules, local notifications and deterministic Smart Tasks. Free does not use Titan-hosted inference, embeddings, telemetry or Smart Task reporting and has no artificial local feature cap."
     },
     {
-      "question": "How do I stop using Front Desk?",
-      "answer": "Deactivate and delete it from the WordPress Plugins screen. Uninstalling keeps your bookings and settings. To delete the plugin's tables and settings as well, add define( 'TZ_DELETE_DATA_ON_UNINSTALL', true ) to wp-config.php before you delete the plugin."
+      "question": "What do the paid upgrades add?",
+      "answer": "Assistant adds reactive guidance and drafts, hosted chatbot/PWA capabilities, cited business knowledge, and native Titan Zero quote, job, invoice and payment workflows. Team includes Assistant and adds a governed proactive workforce. Features require the relevant Titan Zero entitlement and may depend on release status."
     },
     {
-      "question": "Are AI capabilities separate Front Desk upgrades?",
-      "answer": "No. AI Assistant, Agent Teams and Smart Tasks are capabilities inside Supercharged. No separate Front Desk AI subscription is offered; availability and pricing follow Supercharged entitlements and will be published once approved."
+      "question": "How are AI and communications paid for?",
+      "answer": "Titan Zero offers managed AI by default and optional discounted BYOK AI. Both require an owner-set monthly business AI budget and per-request domain/field limits; managed AI also has an internal cost ceiling. Email, SMS, WhatsApp and other supported non-voice communications are customer-funded and billed by the provider. Plugin-origin voice and missed-call automation are excluded."
+    },
+    {
+      "question": "How do I stop using the plugin?",
+      "answer": "Deactivate and delete it from the WordPress Plugins screen. Uninstalling keeps bookings and settings by default. To delete plugin tables and settings as well, follow the current uninstall instructions in the plugin documentation."
     }
   ]
 }
