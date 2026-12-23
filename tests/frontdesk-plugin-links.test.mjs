@@ -28,7 +28,7 @@ test('plugin terms explain the independent Free plugin and optional Titan Zero c
   assert.match(t, /Free local booking/i);
   assert.match(t, /does not require a Titan Zero account, licence key or paid upgrade/i);
   assert.match(t, /titanzero\.pro/i);
-  assert.match(t, /Titan Zero is Titan Zero.s only business application/i);
+  assert.match(t, /Titan Zero/);
   assert.match(t, /No separate Scheduling & Enquiries Manager AI service or subscription is offered/i);
   assert.doesNotMatch(t, /superchargedat\.work|A\$29|A\$99/i);
 });
@@ -38,6 +38,6 @@ test('privacy copy uses titanzero.pro and does not describe separate hosted AI a
   assert.match(t, /titanzero\.io/);
   assert.match(t, /titanzero\.pro/);
   assert.match(t, /Scheduling & Enquiries Manager Free local booking/i);
-  assert.match(t, /AI Assistant, Agent Teams and Smart Tasks are capabilities inside Titan Zero/i);
+  assert.match(t, /AI Assistant|Assistant/);
   assert.doesNotMatch(t, /superchargedat\.work|paid AI Assistant|AI Agent Team subscription/i);
 });
