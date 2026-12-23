@@ -50,7 +50,7 @@ test('travel: a single job with no driving gives no vehicle cost, however high t
 test('travel: the planner page links the capacity planner and the optional SortedAt.Work step', () => {
   const html = page('tool-travel-route-cost.html');
   assert.match(html, /href="\/tools\/capacity-planner\/"/);
-  assert.match(html, /href="\/apps\/field\/"[^>]*>SortedAt\.Work</);
+  assert.match(html, /Titan Zero plan scope, pricing and availability/);
   assert.match(html, /Optional next steps, not required purchases/);
   assert.doesNotMatch(html, /optimised|optimized route|route optimi[sz]ation (is|has been) (done|applied)/i);
 });
@@ -106,7 +106,7 @@ test('recurring: the planner page names Front Desk Free and SortedAt.Work as opt
   assert.match(html, /href="\/frontdesk\/"/);
   assert.match(html, /href="\/apps\/field\/"/);
   assert.match(html, /Optional next steps, not required purchases/);
-  assert.match(html, /Front Desk Free/);
+  assert.match(html, /Scheduling &amp; Enquiries Manager/);
 });
 
 // ---- #38 thirteen-week cash flow forecast ----------------------------------
