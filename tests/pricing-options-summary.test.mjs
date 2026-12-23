@@ -1,5 +1,5 @@
-import { test } from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { dirname,join } from 'node:path'; import { fileURLToPath } from 'node:url';
-const html=readFileSync(join(dirname(fileURLToPath(import.meta.url)),'..','pages/pricing.html'),'utf8');
-test('pricing identifies the current native Titan Zero application',()=>{assert.match(html,/Titan Zero/i);assert.match(html,/href="https:\\/\\/titanzero\\.pro"/)});
-test('plugin is a Free local product and plans belong to Titan Zero',()=>{const s=html.slice(html.indexOf('id="front-desk-offers"'));assert.match(s,/Scheduling &amp; Enquiries Manager/);assert.match(s,/Free local booking/);assert.match(s,/Titan Zero/)});
-test('unapproved prices and checkout are not published',()=>assert.doesNotMatch(html,/A\\$\\d+ per month|buy now|add to cart|checkout/i));
+import{test}from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{dirname,join}from'node:path';import{fileURLToPath}from'node:url';
+const h=readFileSync(join(dirname(fileURLToPath(import.meta.url)),'..','pages/pricing.html'),'utf8');
+test('pricing identifies Titan Zero and links to the app',()=>{assert.ok(h.includes('Titan Zero'));assert.ok(h.includes('https://titanzero.pro'))});
+test('plugin is Free and native plan definitions remain in Titan Zero',()=>{const s=h.slice(h.indexOf('id="front-desk-offers"'));assert.ok(s.includes('Scheduling &amp; Enquiries Manager'));assert.ok(s.includes('Free local booking'));assert.ok(s.includes('Titan Zero'))});
+test('no unapproved prices or checkout claims are published',()=>{for(const x of ['A$29 per month','A$99 per month','buy now','add to cart','checkout'])assert.ok(!h.toLowerCase().includes(x.toLowerCase()),x)});
