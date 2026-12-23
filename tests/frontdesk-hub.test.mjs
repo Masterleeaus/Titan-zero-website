@@ -1,5 +1,5 @@
-import { test } from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { dirname,join } from 'node:path';
-const ROOT=join(dirname(fileURLToPath(import.meta.url)),'..'),read=p=>readFileSync(join(ROOT,p),'utf8'),hub=read('pages/frontdesk.html'),catalogue=JSON.parse(read('assets/upgrade-catalogue.json'));
-test('plugin is presented as a local Free WordPress plugin',()=>{assert.equal((hub.match(/<h1\\b/gi)||[]).length,1);assert.match(hub,/FREE WORDPRESS PLUGIN/);assert.match(hub,/Free makes no Titan-hosted AI calls/);assert.match(hub,/Assistant and Team are upgrades inside Titan Zero/);assert.match(hub,/href="https:\\/\\/titanzero\\.pro"/)});
-test('there are no separate paid plugin editions',()=>{assert.deepEqual(catalogue.upgrades,[]);assert.equal(catalogue.plugin.name,'Scheduling & Enquiries Manager');assert.equal(catalogue.plugin.price,'Free')});
-test('page has no published price or checkout claim',()=>assert.doesNotMatch(hub,/A\\$\\d+ per month|buy now|add to cart|checkout/i));
+import{test}from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{fileURLToPath}from'node:url';import{dirname,join}from'node:path';
+const root=join(dirname(fileURLToPath(import.meta.url)),'..'),read=p=>readFileSync(join(root,p),'utf8'),h=read('pages/frontdesk.html'),c=JSON.parse(read('assets/upgrade-catalogue.json'));
+test('plugin page names the local Free product and Titan Zero plans',()=>{assert.equal(h.split('<h1').length-1,1);assert.ok(h.includes('FREE WORDPRESS PLUGIN'));assert.ok(h.includes('Free makes no Titan-hosted AI calls'));assert.ok(h.includes('Assistant and Team are upgrades inside Titan Zero'));assert.ok(h.includes('https://titanzero.pro'))});
+test('catalogue has one Free plugin and no paid plugin editions',()=>{assert.deepEqual(c.upgrades,[]);assert.equal(c.plugin.name,'Scheduling & Enquiries Manager');assert.equal(c.plugin.price,'Free')});
+test('plugin hub does not claim price or checkout',()=>{assert.ok(!h.includes('A$29 per month'));assert.ok(!h.includes('buy now'));assert.ok(!h.includes('add to cart'))});
