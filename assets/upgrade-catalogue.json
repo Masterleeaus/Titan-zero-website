@@ -1,13 +1,29 @@
 {
-  "version": "2026-12-14",
-  "source": "Architecture decision 2026-12-14: Supercharged is the only Titan Zero business application. Front Desk is the optional WordPress plugin and independent Free local booking channel. AI capabilities are platform capabilities, not separately priced Front Desk upgrades. Do not publish unapproved platform pricing.",
+  "version": "2026-12-23",
+  "source": "Canonical product alignment: Titan Zero is the business application at https://titanzero.pro. Scheduling & Enquiries Manager is the independent, local-first WordPress plugin on https://titanzero.io. Free has no Titan-hosted AI usage. Assistant and Team are paid Titan Zero plans; pricing and checkout are not published here until the live commercial terms are verified.",
   "plugin": {
-    "id": "frontdesk-free",
-    "name": "Front Desk",
+    "id": "scheduling-enquiries-manager-free",
+    "name": "Scheduling & Enquiries Manager",
     "route": "/frontdesk/",
     "price": "Free",
-    "note": "One WordPress plugin and distribution channel. Free local booking works independently; optional connected features use Supercharged."
+    "note": "Independent local WordPress plugin. Bookings, enquiries, customers, portal, FAQ and deterministic Smart Tasks work without a Titan account or hosted processing."
   },
   "bands": {},
-  "upgrades": []
+  "upgrades": [],
+  "platformPlans": [
+    {
+      "id": "assistant",
+      "name": "Titan Zero Assistant",
+      "route": "/frontdesk/#assistant",
+      "status": "Plan definition; verify current live availability in Titan Zero",
+      "price": "Not published on the website; verify current commercial terms in Titan Zero."
+    },
+    {
+      "id": "team",
+      "name": "Titan Zero Team",
+      "route": "/frontdesk/#team",
+      "status": "Plan definition; verify current live availability in Titan Zero",
+      "price": "Not published on the website; verify current commercial terms in Titan Zero."
+    }
+  ]
 }

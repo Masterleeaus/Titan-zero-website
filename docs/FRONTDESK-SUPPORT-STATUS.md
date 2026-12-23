@@ -1,8 +1,8 @@
-# Front Desk documentation and status (issue #14)
+# Scheduling & Enquiries Manager documentation and status (issue #14)
 
-Status as of 2026-11-18. This file is the status record. All topics now live on one route, `/frontdesk-docs/`. Rows marked Open still need the plugin or billing work.
+Status aligned to current product sources on 2026-12-23. This file is the status record. All topics now live on one route, `/frontdesk-docs/`. Rows marked Open still need the plugin or billing work.
 
-Version data: `assets/upgrade-catalogue.json` (version 2026-11-18). That file is the source for upgrade names, routes, AI prices and status.
+Plan descriptions: `assets/upgrade-catalogue.json`. Do not list price or availability unless verified against Titan Zero.
 
 | Topic | Where it is covered now | Public route | Status |
 |---|---|---|---|

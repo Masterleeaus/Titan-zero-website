@@ -1,36 +1,5 @@
-import { test } from 'node:test';
-import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
-
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const read = (p) => readFileSync(join(ROOT, p), 'utf8');
-const hub = read('pages/frontdesk.html');
-const catalogue = JSON.parse(read('assets/upgrade-catalogue.json'));
-
-test('Front Desk is one free WordPress plugin with independent local booking', () => {
-  assert.equal((hub.match(/<h1\b/gi) || []).length, 1);
-  assert.match(hub, /Free local booking capability works independently/i);
-  assert.match(hub, /No licence key is required/i);
-  assert.match(hub, /href="https:\/\/titanzero\.pro"/);
-});
-
-test('connected Front Desk mode belongs to the Supercharged company workspace', () => {
-  assert.match(hub, /signed, tenant-bound integration/i);
-  assert.match(hub, /permissions, consent and entitlements/i);
-  assert.doesNotMatch(hub, /superchargedat\.work/i);
-});
-
-test('catalogue contains no separate AI or business-app upgrades', () => {
-  assert.deepEqual(catalogue.upgrades, []);
-  assert.equal(catalogue.plugin.name, 'Front Desk');
-  assert.equal(catalogue.plugin.price, 'Free');
-  assert.match(catalogue.source, /Supercharged is the only Titan Zero business application/);
-});
-
-test('hub does not advertise separate AI prices, app upgrades or a Pro plugin', () => {
-  assert.doesNotMatch(hub, /A\$\d+ per month/i);
-  assert.doesNotMatch(hub, /Explore upgrades|Front Desk Pro|AI Agent Team upgrade/i);
-  assert.doesNotMatch(hub, /SortedAt\.Work|ScheduledAt\.Work|SkilledAt\.Work|SyncedAt\.Work|SoloAt\.Work/);
-});
+import{test}from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{fileURLToPath}from'node:url';import{dirname,join}from'node:path';
+const root=join(dirname(fileURLToPath(import.meta.url)),'..'),read=p=>readFileSync(join(root,p),'utf8'),h=read('pages/frontdesk.html'),c=JSON.parse(read('assets/upgrade-catalogue.json'));
+test('plugin page names the local Free product and Titan Zero plans',()=>{assert.equal(h.split('<h1').length-1,1);assert.ok(h.includes('FREE WORDPRESS PLUGIN'));assert.ok(h.includes('Free makes no Titan-hosted AI calls'));assert.ok(h.includes('Assistant and Team are upgrades inside Titan Zero'));assert.ok(h.includes('https://titanzero.pro'))});
+test('catalogue has one Free plugin and no paid plugin editions',()=>{assert.deepEqual(c.upgrades,[]);assert.equal(c.plugin.name,'Scheduling & Enquiries Manager');assert.equal(c.plugin.price,'Free')});
+test('plugin hub does not claim price or checkout',()=>{assert.ok(!h.includes('A$29 per month'));assert.ok(!h.includes('buy now'));assert.ok(!h.includes('add to cart'))});

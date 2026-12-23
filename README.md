@@ -18,7 +18,7 @@
 
 ## Current product catalogue
 
-Free comprises independently usable local WordPress tools (Scheduling first) with deterministic Smart Tasks and no Titan-funded hosted usage. Assistant and Team are the two paid Titan Zero upgrades, with Titan-managed AI by default and optional discounted BYOK AI. Communications remain customer-funded with direct provider billing; plugin-origin plans exclude voice and missed-call automation. Market the Business, Field and Customer role profiles as one application, including embedded/popup Customer Manager and installable PWA. Present the enquiry-to-payment journey, three genuine quote packages, flexible/standard/priority bookings and economically justified payment incentives. Only advertise verified capabilities and approved prices.
+Free Scheduling & Enquiries Manager provides independently usable local WordPress bookings, enquiries, customers, approved FAQ rules and deterministic Smart Tasks, with no Titan-funded hosted usage. Assistant and Team are the two paid Titan Zero upgrades, with Titan-managed AI by default and optional discounted BYOK AI. Communications remain customer-funded with direct provider billing; plugin-origin plans exclude voice and missed-call automation. Market the Business, Field and Customer role profiles as one application, including embedded/popup Customer Manager and installable PWA. Present the enquiry-to-payment journey, three genuine quote packages, flexible/standard/priority bookings and economically justified payment incentives. Only advertise verified capabilities and approved prices.
 
 ## Five-plugin WordPress acquisition suite
 

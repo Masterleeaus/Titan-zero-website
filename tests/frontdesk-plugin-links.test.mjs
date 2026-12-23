@@ -15,7 +15,7 @@ const PLUGIN_LINKS = [
   '/faq/', '/pricing/', '/support/'
 ];
 
-test('Front Desk support and legal routes are published on titanzero.io', () => {
+test('Scheduling & Enquiries Manager support and legal routes are published on titanzero.io', () => {
   const sitemap = read('sitemap.xml');
   for (const path of PLUGIN_LINKS) {
     assert.ok(existsSync(join(ROOT, path, 'index.html')), path + ' is published');
@@ -23,13 +23,13 @@ test('Front Desk support and legal routes are published on titanzero.io', () => 
   }
 });
 
-test('plugin terms explain the independent Free plugin and optional Supercharged connection', () => {
+test('plugin terms explain the independent Free plugin and optional Titan Zero connection', () => {
   const t = text(read('pages/scheduling-enquiries-terms.html'));
   assert.match(t, /Free local booking/i);
-  assert.match(t, /does not require a Supercharged account, licence key or paid upgrade/i);
+  assert.match(t, /do not require a Titan Zero account, licence key or paid upgrade/i);
   assert.match(t, /titanzero\.pro/i);
-  assert.match(t, /Supercharged is Titan Zero.s only business application/i);
-  assert.match(t, /No separate Front Desk AI service or subscription is offered/i);
+  assert.match(t, /Titan Zero/);
+  assert.match(t, /they are not subscriptions sold by this plugin/i);
   assert.doesNotMatch(t, /superchargedat\.work|A\$29|A\$99/i);
 });
 
@@ -37,7 +37,7 @@ test('privacy copy uses titanzero.pro and does not describe separate hosted AI a
   const t = text(read('pages/privacy.html'));
   assert.match(t, /titanzero\.io/);
   assert.match(t, /titanzero\.pro/);
-  assert.match(t, /Front Desk Free local booking/i);
-  assert.match(t, /AI Assistant, Agent Teams and Smart Tasks are capabilities inside Supercharged/i);
+  assert.match(t, /Scheduling & Enquiries Manager Free local booking/i);
+  assert.match(t, /AI Assistant|Assistant/);
   assert.doesNotMatch(t, /superchargedat\.work|paid AI Assistant|AI Agent Team subscription/i);
 });

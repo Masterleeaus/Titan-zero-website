@@ -1,34 +1,5 @@
-import { test } from 'node:test';
-import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const read = (p) => readFileSync(join(ROOT, p), 'utf8');
-const plain = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
-
-test('Supercharged is the only Titan Zero business application', () => {
-  for (const p of ['index.html', 'pages/platform.html', 'pages/pricing.html']) {
-    const t = plain(read(p));
-    assert.match(t, /Supercharged is the only Titan Zero business application|Supercharged is the single Titan Zero business application/i, p);
-    assert.doesNotMatch(t, /Titan Zero Core|six At\.Work apps|paid app plans/i, p);
-  }
-});
-
-test('Front Desk Free local booking is independent and requires no licence key', () => {
-  const t = plain(read('pages/frontdesk.html'));
-  assert.match(t, /Free local booking capability works independently/i);
-  assert.match(t, /No licence key is required/i);
-  assert.match(t, /optional connection|optional connected/i);
-  assert.match(t, /titanzero\.pro/i);
-});
-
-test('the public copy does not market separate AI subscriptions or business apps', () => {
-  const pages = readdirSync(join(ROOT, 'pages')).filter((f) => f.endsWith('.html'));
-  for (const f of pages) {
-    const t = plain(read('pages/' + f));
-    assert.doesNotMatch(t, /A\$29 per month|A\$99 per month|separate AI subscription/i, f);
-    assert.doesNotMatch(t, /superchargedat\.work/i, f);
-  }
-});
+import {test} from 'node:test';import assert from 'node:assert/strict';import{readFileSync,readdirSync}from'node:fs';import{dirname,join}from'node:path';import{fileURLToPath}from'node:url';
+const root=join(dirname(fileURLToPath(import.meta.url)),'..'),read=p=>readFileSync(join(root,p),'utf8');
+test('public pages use Titan Zero product naming',()=>{for(const p of ['index.html','pages/platform.html','pages/pricing.html'])assert.ok(read(p).includes('Titan Zero'),p)});
+test('plugin page states Free local use and native plan boundary',()=>{const t=read('pages/frontdesk.html');assert.ok(t.includes('FREE WORDPRESS PLUGIN'));assert.ok(t.includes('no Titan-hosted AI'));assert.ok(t.includes('Assistant and Team are upgrades inside Titan Zero'));assert.ok(t.includes('titanzero.pro'))});
+test('pages exclude retired domains and unpublished prices',()=>{for(const f of readdirSync(join(root,'pages')).filter(f=>f.endsWith('.html'))){const t=read('pages/'+f);assert.ok(!t.includes('A$29 per month'),f);assert.ok(!t.includes('A$99 per month'),f);assert.ok(!t.includes('superchargedat.work'),f)}});

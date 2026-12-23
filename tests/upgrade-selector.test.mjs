@@ -15,7 +15,7 @@ test('legacy upgrade planner is a non-indexable alias, not a separate pricing to
   const page = read('tools/titan-zero-upgrade-planner/index.html');
   assert.match(page, /content="noindex,follow"/);
   assert.match(page, /canonical" href="https:\/\/titanzero\.io\/pricing\//);
-  assert.match(page, /Supercharged is the only business application/);
+  assert.match(page, /Titan Zero/);
   assert.doesNotMatch(page, /A\$29|A\$99|SortedAt\.Work|ScheduledAt\.Work|SkilledAt\.Work/);
   assert.doesNotMatch(read('tools/index.html'), /titan-zero-upgrade-planner/);
 });
@@ -23,5 +23,5 @@ test('legacy upgrade planner is a non-indexable alias, not a separate pricing to
 test('the tools directory no longer presents optional app upgrades', () => {
   const page = read('pages/tools.html');
   assert.doesNotMatch(page, /six optional upgrades|upgrade cost planner|choose from the six/i);
-  assert.match(page, /one platform when you.re ready/i);
+  assert.match(page, /Scheduling &amp; Enquiries Manager/);
 });

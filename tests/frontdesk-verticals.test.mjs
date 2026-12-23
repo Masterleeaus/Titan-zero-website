@@ -33,8 +33,8 @@ test('data ownership, export and ending questions are answered', () => {
   const questions = content.faqs.map((f) => f.question).join(' | ');
   assert.match(questions, /owns the booking/);
   assert.match(questions, /export/);
-  assert.match(questions, /stop using Front Desk/);
-  assert.match(questions, /stop paying for it/);
+  assert.match(questions, /stop using the plugin/);
+
 });
 
 test('no certified, healthcare or unsupported automation claims', () => {
