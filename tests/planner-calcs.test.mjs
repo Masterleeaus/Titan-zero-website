@@ -502,21 +502,10 @@ const none = { assistant: false, agent: false, supercharged: false, scheduled: f
 
 const catalogue = JSON.parse(readFileSync(new URL('../assets/upgrade-catalogue.json', import.meta.url), 'utf8'));
 
-test('upgrades: AI bands match the approved catalogue, so the planner cannot drift from it', () => {
-  const names = Object.keys(catalogue.bands).map((k) => k.toLowerCase()).sort();
-  assert.deepEqual(Object.keys(P.AI_BANDS).sort(), names);
-  for (const [name, band] of Object.entries(catalogue.bands)) {
-    assert.equal(P.AI_BANDS[name.toLowerCase()].assistant, band.assistant, `${name} Assistant`);
-    assert.equal(P.AI_BANDS[name.toLowerCase()].agent, band.agentTeam, `${name} Agent Team`);
-  }
-});
-
-test('upgrades: every app upgrade in the catalogue has no price, so the planner shows request quote', () => {
-  const apps = catalogue.upgrades.filter((u) => u.type === 'connected-app');
-  assert.equal(apps.length, 4);
-  for (const app of apps) assert.equal(app.priceMonthly, null, app.id);
-  const r = P.upgradePlan({ ...none, supercharged: true, scheduled: true, sorted: true, skilled: true });
-  assert.equal(r.summary[2].v, 4);
+test('legacy planner prices are not part of the public product catalogue', () => {
+  assert.deepEqual(catalogue.upgrades, []);
+  assert.equal(catalogue.plugin.name, 'Scheduling & Enquiries Manager');
+  assert.equal(catalogue.plugin.price, 'Free');
 });
 
 test('upgrades: extremes are accepted at the limit and refused above it', () => {
