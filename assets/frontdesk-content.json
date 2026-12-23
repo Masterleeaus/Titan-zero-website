@@ -59,7 +59,7 @@
     },
     {
       "question": "How are AI and communications paid for?",
-      "answer": "Titan Zero offers managed AI by default and optional discounted BYOK AI. Both require an owner-set monthly business AI budget and per-request domain/field limits; managed AI also has an internal cost ceiling. Email, SMS, WhatsApp and other supported non-voice communications are customer-funded and billed by the provider. Plugin-origin voice and missed-call automation are excluded."
+      "answer": "Assistant and Team are native Titan Zero plan definitions, not separate plugin editions. Confirm current pricing, funding options, feature availability and checkout against the signed Titan Zero catalogue before signup. Where AI is enabled, both funding modes require owner-set monthly budgets and per-request domain/field limits; managed funding also needs its approved internal ceiling. No fixed included provider allowance is approved. Plugin Free does not use Titan-hosted AI."
     },
     {
       "question": "How do I stop using the plugin?",
